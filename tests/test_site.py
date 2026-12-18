@@ -484,6 +484,68 @@ def test_offer_leads_with_the_four_questions():
     assert "Bookkeeping" not in lead_in.split('class="fnote"')[0]
 
 
+def test_homepage_pricing_cards_are_short_and_still_scoped():
+    # Pink, 18 Dec 2026: the four homepage plan cards should read like the
+    # short serviceprofit.com.au cards. One or two sentences, key inclusions
+    # and price limits kept. Audience lines and the long "does not include"
+    # lists come off the cards. Those exclusions stay on the same page, in
+    # the scope section the cards already point to. Hospitality still has no
+    # Job Profit and no $1,650 plan. The homepage JSON-LD is the firm record
+    # and does not repeat these card descriptions.
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    cards = re.findall(r'<article class="tier">(.*?)</article>', home, re.S)
+    assert len(cards) == 4
+    expected = (
+        (
+            "Compliance Foundations",
+            "$550 <small>plus GST a month</small>",
+            "Financial statements, the business tax return, BAS and IAS, and the ASIC annual review for one business entity, from a file that is already in order. Quarterly review, up to 150 transactions a month, up to 5 staff, a single location.",
+        ),
+        (
+            "Hospitality Margin Protection",
+            "$990 <small>plus GST a month, per venue</small>",
+            "Monthly bookkeeping in a controlled scope, payroll for up to 5 staff including STP, and the monthly Margin Protection review, with financial statements, BAS, IAS, FBT, the business tax return, the ASIC annual review for one entity and up to two owners' individual tax returns. A single venue, up to 200 transactions a month.",
+        ),
+        (
+            "Weekly Visibility",
+            "$1,950 <small>plus GST a month, per venue</small>",
+            "Includes everything in Hospitality Margin Protection. Weekly snapshots of wages %, sales against labour and cost drift, weekly payroll and super tracking, a simple weekly dashboard, a monthly 30-minute management call, and early-warning commentary.",
+        ),
+        (
+            "Ready to Scale",
+            "From $3,500 <small>plus GST a month, per venue</small>",
+            "Includes everything in Weekly Visibility, plus rolling cashflow forecasting, scenario modelling, benchmarking against similar operators, a quarterly 60 to 90 minute strategy session, go or no-go support, and a written narrative for a lender or investor. Application only, quoted after an application and a scoping call.",
+        ),
+    )
+    tiers = home[home.index('<div class="tiers">'):home.index("</div>", home.index('<div class="tiers">'))]
+    for card, (name, price, description) in zip(cards, expected):
+        assert f'<span class="tname">{name}</span>' in card
+        assert price in card
+        descriptions = re.findall(r"<p>(.*?)</p>", card, re.S)
+        assert descriptions == [description], name
+        assert len(description.split()) <= 55, (name, len(description.split()))
+        assert "For a " not in description
+        assert "Does not include" not in description
+    assert "Job Profit" not in home
+    assert "$1,650" not in home and "$1650" not in home
+    assert "For a start-up" not in tiers
+    assert "checking the numbers too late" not in tiers
+    assert "For multi-venue operators" not in tiers
+    assert "Does not include" not in tiers
+    for exclusion in (
+        "Compliance Foundations does not include data entry, bookkeeping, payroll processing, owners' individual tax returns, forecasting, any advisory call, or catch-up of earlier periods.",
+        "Hospitality Margin Protection does not include forecasting, growth modelling, weekly reporting, unlimited calls, or a standing meeting.",
+        "Weekly Visibility does not include rolling forecasts, scenario modelling, strategy sessions, or investor material.",
+        "Ready to Scale does not include legal advice, financial product advice, or any guaranteed result.",
+    ):
+        assert exclusion in home
+        assert exclusion not in tiers
+    schema = re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S).group(1)
+    for _name, _price, description in expected:
+        assert description not in schema
+    assert "Does not include" not in schema
+
+
 def test_landing_pages_build_and_match_sitemap():
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     locs = re.findall(r"<loc>https://pinktax\.com\.au(/[^<]*)</loc>", sitemap)
