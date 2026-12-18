@@ -882,7 +882,7 @@ def test_public_claims_match_the_fee_menu():
     # remove the fee, and do not add Job Profit.
     fee = "$25 + GST per extra employee per month"
     named = "On Hospitality Margin Protection, payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier."
-    named_faq = "Above five staff, that plan has a fee of $25 + GST per extra employee per month, unless you move up to the higher tier."
+    named_faq = "Above five staff, Hospitality Margin Protection has a fee of $25 + GST per extra employee per month, unless you move up to the higher tier."
     no_extra = "Weekly Visibility and Ready to Scale include payroll with no extra-employee charge."
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     payroll = (ROOT / "hospitality-payroll" / "index.html").read_text(encoding="utf-8")
@@ -893,6 +893,15 @@ def test_public_claims_match_the_fee_menu():
     assert home.count(named) == 1
     assert home.count("$25 + GST") == 1
     assert "We review Hospitality Margin Protection once you reach 10 to 15 staff." in home
+    review = "We review Hospitality Margin Protection once you reach 10 to 15 staff."
+    for path in list(ROOT.rglob("*.html")) + list(ROOT.rglob("*.py")) + list(ROOT.rglob("*.txt")):
+        if path == Path(__file__):
+            continue
+        body = path.read_text(encoding="utf-8")
+        assert "We review that plan" not in body, path
+        assert "We review the plan once" not in body, path
+        if "10 to 15 staff" in body:
+            assert review in body, path
     assert no_extra in home
     assert named in payroll and no_extra in payroll
     assert payroll.count(named_faq) == 2
