@@ -58,6 +58,7 @@ def test_urls_exist():
         "404.html",
         "sitemap.xml",
         "robots.txt",
+        "llms.txt",
     ):
         assert (ROOT / rel).exists(), rel
 
@@ -792,11 +793,45 @@ def test_public_claims_match_the_fee_menu():
     assert "Happy with Pink" not in feedback
     assert "Something we could do better" not in feedback
     assert "Leave a Google review" in feedback
-    assert "mailto:amelia@pinktax.com.au" in feedback
+    assert 'href="mailto:hello@pinktax.com.au?subject=Feedback%20for%20Pink"' in feedback
+    assert "amelia@pinktax.com.au" not in feedback
+    assert ">Email Pink</a>" in feedback
     nav = (ROOT / "nav.js").read_text(encoding="utf-8")
     assert "https://formsubmit.co/ajax/hello@pinktax.com.au" in nav
     assert "mailto:hello@pinktax.com.au" in nav
     assert "admin@pinktax.com.au" not in nav
+
+
+def test_llms_txt_is_public_and_limited_to_known_facts():
+    # /llms.txt is for answer engines. It states the firm, the hospitality
+    # plans and where the other niche goes. It does not carry a saving, a
+    # rating, or the personal tax agent number.
+    text = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    for snippet in (
+        "Pink Accounting & Tax Solutions Pty Ltd",
+        "hospitality",
+        "Brisbane",
+        "South East Queensland",
+        "26284368",
+        "Compliance Foundations $550",
+        "Hospitality Margin Protection $990",
+        "Weekly Visibility $1,950",
+        "Ready to Scale from $3,500",
+        "plus GST per month",
+        "hello@pinktax.com.au",
+        "https://www.serviceprofit.com.au/",
+        "HVAC",
+        "construction companies",
+    ):
+        assert snippet in text, snippet
+    for banned in ("26258598", "$70,000", "5.0", "sole trader"):
+        assert banned not in text, banned
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    assert "Disallow: /llms.txt" not in robots
+    assert "Disallow: /" not in robots
+    # The sitemap lists HTML pages only, so a text file is not added to it.
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    assert ".txt" not in sitemap
 
 
 def test_headings_do_not_skip_a_level():
