@@ -205,21 +205,14 @@
       data._template = "table";
       data._captcha = "false";
       data._subject = subject;
-      fetch("https://formsubmit.co/ajax/hello@pinktax.com.au", {
+      fetch("https://pinkhq.app.n8n.cloud/webhook/pink-website-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data)
       })
         .then(function (res) {
+          // Any 2xx means the relay accepted the enquiry.
           if (!res.ok) throw new Error("send-failed");
-          return res.json();
-        })
-        .then(function (json) {
-          // The relay answers 200 with success:"false" when the endpoint is
-          // not activated or the post is rejected. Reading only res.ok would
-          // thank the visitor, hide the form and count a conversion for an
-          // enquiry that was never delivered.
-          if (!json || String(json.success) === "false") throw new Error("not-sent");
           succeeded();
           var source = method === "contact-form" ? "contact_form" : method === "margin-check" ? "margin_check" : method;
           var venue = String(data.venue || "");

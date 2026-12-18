@@ -19,7 +19,7 @@ window.PINK_CFG = {
   ADS_ID:        'AW-XXXXXXXXXX',             // optional. Conversions already reach Ads via the GA4 import; this block no-ops while unset
   ADS_LABEL:     'XXXXXXXXXXXXXXXXXX',        // only needed if the AW- direct tag above is ever used instead of the GA4 import
   META_PIXEL_ID: '1237708438188688',          // "Pink Accounting's Pixel" - the dataset ad account 543906261707152 can actually use
-  FORM_ENDPOINT: 'https://formsubmit.co/ajax/hello@pinktax.com.au', // same relay as nav.js. Do not merge until hello@ is activated on FormSubmit.
+  FORM_ENDPOINT: 'https://pinkhq.app.n8n.cloud/webhook/pink-website-enquiry', // same relay as nav.js.
   BOOKING_URL:   'https://api.leadconnectorhq.com/widget/bookings/call-with-pinky'
 };
 </script>
@@ -222,7 +222,7 @@ footer a{color:var(--muted);text-decoration:underline}
       <div id="step1">
         <h2>Book your 15-minute call</h2>
         <p class="sub">We will tell you what we would look at first, and what it costs. No obligation.</p>
-        <form id="leadForm" action="https://formsubmit.co/hello@pinktax.com.au" method="post" novalidate>
+        <form id="leadForm" action="https://pinkhq.app.n8n.cloud/webhook/pink-website-enquiry" method="post" novalidate>
           <label for="name">Your name</label>
           <input id="name" name="name" autocomplete="name" required>
 
@@ -458,8 +458,7 @@ footer a{color:var(--muted);text-decoration:underline}
     d._template='table'; d._captcha='false'; d._subject='Website call request - '+(d.venue||d.name||'');
     var sb=document.getElementById('submitBtn'); if(sb){ sb.disabled=true; sb.textContent='Sending\u2026'; }
     fetch(CFG.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
-      .then(function(r){ if(!r.ok) throw new Error('send-failed'); return r.json(); })
-      .then(function(j){ if(!j||String(j.success)==='false') throw new Error('not-sent'); done(); })
+      .then(function(r){ if(!r.ok) throw new Error('send-failed'); done(); })
       .catch(fallback);
   });
 })();
