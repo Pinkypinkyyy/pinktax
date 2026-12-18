@@ -239,6 +239,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
   #pink-pricing .tprice{flex-direction:column;align-items:flex-start;gap:4px}
 }
 .price-fig{font-family:var(--display);font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.staff-cap,.feat .staff-cap,.tier .staff-cap{display:block;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:0;line-height:1.3;color:var(--soft);margin:4px 0 0}
 .tier p{font-size:.9rem;color:var(--soft);margin-top:8px}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
