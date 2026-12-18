@@ -488,10 +488,9 @@ def test_homepage_pricing_cards_are_short_and_still_scoped():
     # Pink, 18 Dec 2026: the four homepage plan cards should read like the
     # short serviceprofit.com.au cards. One or two sentences, key inclusions
     # and price limits kept. Audience lines and the long "does not include"
-    # lists come off the cards. Those exclusions stay on the same page, in
-    # the scope section the cards already point to. Hospitality still has no
-    # Job Profit and no $1,650 plan. The homepage JSON-LD is the firm record
-    # and does not repeat these card descriptions.
+    # lists come off the cards. Hospitality still has no Job Profit and no
+    # $1,650 plan. The homepage JSON-LD is the firm record and does not
+    # repeat these card descriptions.
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     cards = re.findall(r'<article class="tier">(.*?)</article>', home, re.S)
     assert len(cards) == 4
@@ -532,18 +531,65 @@ def test_homepage_pricing_cards_are_short_and_still_scoped():
     assert "checking the numbers too late" not in tiers
     assert "For multi-venue operators" not in tiers
     assert "Does not include" not in tiers
-    for exclusion in (
-        "Compliance Foundations does not include data entry, bookkeeping, payroll processing, owners' individual tax returns, forecasting, any advisory call, or catch-up of earlier periods.",
-        "Hospitality Margin Protection does not include forecasting, growth modelling, weekly reporting, unlimited calls, or a standing meeting.",
-        "Weekly Visibility does not include rolling forecasts, scenario modelling, strategy sessions, or investor material.",
-        "Ready to Scale does not include legal advice, financial product advice, or any guaranteed result.",
-    ):
-        assert exclusion in home
-        assert exclusion not in tiers
     schema = re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S).group(1)
     for _name, _price, description in expected:
         assert description not in schema
     assert "Does not include" not in schema
+
+
+def test_homepage_scope_is_a_short_line_and_a_real_link():
+    # Pink, 18 Dec 2026, after the shorter layout: the "Underneath it"
+    # section comes off the homepage. Under the four cards, the $25 fee is
+    # said once, then a link. /margin/ already shows inclusions and only
+    # "No bookkeeping, payroll or advisory call" as an exclusion, so the
+    # full include and exclude lists sit in a collapsed details element
+    # there. The link opens that element.
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "The compliance is ours too." not in home
+    assert "Underneath it" not in home
+    assert "Compliance, prepared and lodged" not in home
+    assert "What the plans above compliance add" not in home
+    assert "The scope and limits of all four plans are set out below." not in home
+    fee_line = (
+        "On Hospitality Margin Protection, payroll above five staff is $25 + GST per extra employee per month, "
+        "unless you move up to the higher tier. Weekly Visibility and Ready to Scale include payroll with no extra-employee charge."
+    )
+    note = (
+        "ASIC's own fees are paid by your company directly to ASIC. "
+        "We review that plan once you reach 10 to 15 staff. "
+        "Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start."
+    )
+    fnote = re.search(r'<p class="fnote">(.*?)</p>', home, re.S).group(1)
+    assert fnote == note
+    assert "$25" not in fnote
+    assert home.count("$25 + GST") == 1
+    assert home.count(fee_line) == 1
+    tiers_end = home.index("</div>", home.index('<div class="tiers">'))
+    under = home[tiers_end:home.index("</section>", tiers_end)]
+    assert fee_line in under
+    assert 'href="/margin/#plan-scope"' in under
+    assert ">See what each plan includes and excludes</a>" in under
+    margin = (ROOT / "margin" / "index.html").read_text(encoding="utf-8")
+    block = re.search(r'<details id="plan-scope">(.*?)</details>', margin, re.S).group(1)
+    for piece in (
+        "Compliance Foundations",
+        "Includes financial statements, the business tax return, BAS and IAS, and the ASIC annual review for one business entity, from a file that is already in order.",
+        "Does not include data entry, bookkeeping, payroll processing, owners' individual tax returns, forecasting, any advisory call, or catch-up of earlier periods.",
+        "Hospitality Margin Protection",
+        "Includes monthly bookkeeping in a controlled scope, payroll for up to 5 staff including STP, and the monthly Margin Protection review.",
+        "Does not include forecasting, growth modelling, weekly reporting, unlimited calls, or a standing meeting.",
+        "Weekly Visibility",
+        "Includes everything in Hospitality Margin Protection, plus weekly snapshots of wages %, sales against labour and cost drift, weekly payroll and super tracking, a simple weekly dashboard, a monthly 30-minute management call, and early-warning commentary.",
+        "Does not include rolling forecasts, scenario modelling, strategy sessions, or investor material.",
+        "Ready to Scale",
+        "Includes everything in Weekly Visibility, plus rolling cashflow forecasting, scenario modelling, benchmarking against similar operators, a quarterly 60 to 90 minute strategy session, go or no-go support, and a written narrative for a lender or investor.",
+        "Does not include legal advice, financial product advice, or any guaranteed result.",
+        "A registered tax agent who prepares and lodges your returns.",
+    ):
+        assert piece in block, piece
+    assert "No bookkeeping, payroll or advisory call" in margin
+    assert "location.hash==='#plan-scope'" in margin
+    assert "scope.open=true" in margin
 
 
 def test_landing_pages_build_and_match_sitemap():
@@ -842,7 +888,10 @@ def test_public_claims_match_the_fee_menu():
     payroll = (ROOT / "hospitality-payroll" / "index.html").read_text(encoding="utf-8")
     builder = (ROOT / "tools" / "build_landing_pages.py").read_text(encoding="utf-8")
     assert named in home
-    assert home.count(named) == 2
+    # Pink, 18 Dec 2026: say the fee once, under the four cards, not again
+    # in the featured $990 note.
+    assert home.count(named) == 1
+    assert home.count("$25 + GST") == 1
     assert "We review that plan once you reach 10 to 15 staff." in home
     assert no_extra in home
     assert named in payroll and no_extra in payroll
@@ -899,7 +948,6 @@ def test_public_claims_match_the_fee_menu():
         "Business clients only",
         "Four questions answered every month",
         "Where margin usually leaks.",
-        "A registered tax agent who prepares and lodges your returns",
         "We use AI and automated tools in our work, always under human review.",
         "Huong Bui, Founder.",
         "Master of Professional Accounting (Griffith)",

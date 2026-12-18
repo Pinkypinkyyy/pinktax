@@ -220,6 +220,10 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 .feat li:first-child{border-top:0}
 .feat li b{color:var(--ink)}
 .psub{color:var(--soft);margin:32px 0 0;max-width:44em}
+.plan-foot{margin-top:28px;max-width:44em}
+.plan-foot p{color:var(--soft);margin:0}
+.plan-foot p+p{margin-top:10px}
+.plan-foot a{font-weight:600}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
 #pink-pricing .tiers{grid-template-columns:repeat(2,1fr)}
 .tier{
