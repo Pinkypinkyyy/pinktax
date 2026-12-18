@@ -748,20 +748,43 @@ def test_no_implied_contrast_lines():
 def test_public_claims_match_the_fee_menu():
     # Website fix list, Dec 2026. Unverified savings, an undated Google
     # rating, the personal tax-agent number and personal-return wording
-    # stay off every page. The $25 extra-employee sentence is still published
-    # until Pink decides whether it stays.
+    # stay off every page. Pink confirmed the $25 extra-employee sentence
+    # on 18 Dec 2026. It stays on Hospitality Margin Protection.
     for p in PAGES:
         text = p.read_text(encoding="utf-8")
         assert "26258598" not in text, p
         assert "$70,000" not in text and "70000" not in text, p
         assert "plus tax returns for individuals and sole traders" not in text, p
-        assert "WhatsApp" not in text and "whatsapp" not in text, p
         assert "5.0" not in text, p
         assert "A principal who answers the phone" not in text, p
-    # The $25 payroll sentence stays until Pink decides. It is still the
-    # published wording on the home page and the payroll guide.
+        # The only WhatsApp wording Pink approved is an invitation to text
+        # 0452 522 570. It is not a plan inclusion and not a promise that
+        # someone replies between meetings.
+        if "WhatsApp" in text or "whatsapp" in text:
+            assert "https://wa.me/61452522570" in text, p
+            assert "0452 522 570" in text, p
+            assert "Prefer to text?" in text, p
+            assert "between meetings" not in text.lower(), p
+            assert "directly on WhatsApp" not in text, p
+    # Pink confirmed this fee on 18 Dec 2026 for payroll above five staff
+    # on Hospitality Margin Protection. Do not remove it.
     assert "$25 + GST per extra employee per month" in (ROOT / "index.html").read_text(encoding="utf-8")
     assert "$25 + GST per extra employee per month" in (ROOT / "hospitality-payroll" / "index.html").read_text(encoding="utf-8")
+    liability = "Liability limited by a scheme approved under Professional Standards Legislation."
+    invite = 'href="https://wa.me/61452522570"'
+    for p in PAGES:
+        text = p.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in text:
+            continue
+        if "<footer" not in text:
+            continue
+        assert liability in text, p
+        assert "Claims on this site last reviewed" not in text, p
+        assert invite in text, p
+    book = (ROOT / "book" / "index.html").read_text(encoding="utf-8")
+    assert "https://api.leadconnectorhq.com/widget/bookings/call-with-pinky" in book
+    assert invite in book
+    assert invite in (ROOT / "contact" / "index.html").read_text(encoding="utf-8")
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     for snippet in (
         "$550",
