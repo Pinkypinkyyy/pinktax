@@ -497,22 +497,22 @@ def test_homepage_pricing_cards_are_short_and_still_scoped():
     expected = (
         (
             "Compliance Foundations",
-            "$550 <small>plus GST a month</small>",
+            "$550 <small>+ GST/mo</small>",
             "Financial statements, the business tax return, BAS and IAS, and the ASIC annual review for one business entity, from a file that is already in order. Quarterly review, up to 150 transactions a month, up to 5 staff, a single location.",
         ),
         (
             "Hospitality Margin Protection",
-            "$990 <small>plus GST a month, per venue</small>",
+            "$990 <small>+ GST/mo, per venue</small>",
             "Monthly bookkeeping in a controlled scope, payroll for up to 5 staff including STP, and the monthly Margin Protection review, with financial statements, BAS, IAS, FBT, the business tax return, the ASIC annual review for one entity and up to two owners' individual tax returns. A single venue, up to 200 transactions a month.",
         ),
         (
             "Weekly Visibility",
-            "$1,950 <small>plus GST a month, per venue</small>",
+            "$1,950 <small>+ GST/mo, per venue</small>",
             "Includes everything in Hospitality Margin Protection. Weekly snapshots of wages %, sales against labour and cost drift, weekly payroll and super tracking, a simple weekly dashboard, a monthly 30-minute management call, and early-warning commentary.",
         ),
         (
             "Ready to Scale",
-            "From $3,500 <small>plus GST a month, per venue</small>",
+            "From $3,500 <small>+ GST/mo, per venue</small>",
             "Includes everything in Weekly Visibility, plus rolling cashflow forecasting, scenario modelling, benchmarking against similar operators, a quarterly 60 to 90 minute strategy session, go or no-go support, and a written narrative for a lender or investor. Application only, quoted after an application and a scoping call.",
         ),
     )
@@ -556,7 +556,7 @@ def test_homepage_scope_is_a_short_line_and_a_real_link():
     )
     note = (
         "ASIC's own fees are paid by your company directly to ASIC. "
-        "We review that plan once you reach 10 to 15 staff. "
+        "We review Hospitality Margin Protection once you reach 10 to 15 staff. "
         "Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start."
     )
     fnote = re.search(r'<p class="fnote">(.*?)</p>', home, re.S).group(1)
@@ -840,6 +840,18 @@ def test_ad_page_counts_a_lead_only_when_it_was_sent():
     # still told the visitor "your details are with us" and fired a Lead.
     m = (ROOT / "margin" / "index.html").read_text(encoding="utf-8")
     assert "FORM_ENDPOINT: 'https://formsubmit.co/ajax/hello@pinktax.com.au'" in m
+    assert 'action="https://formsubmit.co/hello@pinktax.com.au"' in m
+    assert 'method="post"' in m
+    assert 'name="_next" value="https://pinktax.com.au/margin/thanks/"' in m
+    thanks = (ROOT / "margin" / "thanks" / "index.html").read_text(encoding="utf-8")
+    assert 'content="noindex' in thanks
+    assert "Got it. Pink will be in touch to lock in a time." in thanks
+    assert 'href="https://wa.me/61452522570"' in thanks
+    assert 'href="tel:+61735446386"' in thanks
+    assert 'name="_subject" value="Website call request"' in m
+    assert 'name="company_website"' in m
+    assert "e.preventDefault()" in m
+    assert "q.get('sent')==='1'" in m
     assert "setTimeout(done" not in m and "catch(function(){ done(); })" not in m
     assert "String(j.success)==='false'" in m and 'id="sendFail"' in m
     assert "offshore" not in m
@@ -882,7 +894,7 @@ def test_public_claims_match_the_fee_menu():
     # remove the fee, and do not add Job Profit.
     fee = "$25 + GST per extra employee per month"
     named = "On Hospitality Margin Protection, payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier."
-    named_faq = "Above five staff, that plan has a fee of $25 + GST per extra employee per month, unless you move up to the higher tier."
+    named_faq = "Above five staff, Hospitality Margin Protection has a fee of $25 + GST per extra employee per month, unless you move up to the higher tier."
     no_extra = "Weekly Visibility and Ready to Scale include payroll with no extra-employee charge."
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     payroll = (ROOT / "hospitality-payroll" / "index.html").read_text(encoding="utf-8")
@@ -892,7 +904,16 @@ def test_public_claims_match_the_fee_menu():
     # in the featured $990 note.
     assert home.count(named) == 1
     assert home.count("$25 + GST") == 1
-    assert "We review that plan once you reach 10 to 15 staff." in home
+    assert "We review Hospitality Margin Protection once you reach 10 to 15 staff." in home
+    review = "We review Hospitality Margin Protection once you reach 10 to 15 staff."
+    for path in list(ROOT.rglob("*.html")) + list(ROOT.rglob("*.py")) + list(ROOT.rglob("*.txt")):
+        if path == Path(__file__):
+            continue
+        body = path.read_text(encoding="utf-8")
+        assert "We review that plan" not in body, path
+        assert "We review the plan once" not in body, path
+        if "10 to 15 staff" in body:
+            assert review in body, path
     assert no_extra in home
     assert named in payroll and no_extra in payroll
     assert payroll.count(named_faq) == 2
@@ -970,6 +991,19 @@ def test_public_claims_match_the_fee_menu():
     assert "https://formsubmit.co/ajax/hello@pinktax.com.au" in nav
     assert "mailto:hello@pinktax.com.au" in nav
     assert "admin@pinktax.com.au" not in nav
+
+
+def test_every_html_page_carries_the_liability_sentence():
+    # The professional standards line has to be in the footer of every HTML
+    # page, including redirect stubs that previously had no footer at all.
+    sentence = "Liability limited by a scheme approved under Professional Standards Legislation."
+    pages = list(ROOT.rglob("*.html"))
+    assert pages, "no HTML pages found"
+    for p in pages:
+        text = p.read_text(encoding="utf-8")
+        footers = re.findall(r"<footer\b[\s\S]*?</footer>", text)
+        assert footers, f"{p.relative_to(ROOT)} has no footer"
+        assert any(sentence in foot for foot in footers), p.relative_to(ROOT)
 
 
 def test_llms_txt_is_public_and_limited_to_known_facts():

@@ -54,7 +54,7 @@ window.PINK_CFG = {
   --wrap:1120px; --radius:22px; --pill:999px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:71px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin:0 0 .5em;line-height:1.1}
@@ -82,6 +82,8 @@ header{border-bottom:1px solid var(--line);background:var(--paper);position:stic
 .btn:hover{background:var(--accent-deep)}
 .btn:active{transform:translateY(1px)}
 .btn--wide{width:100%}
+.btn--call{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:.4em;row-gap:2px;white-space:normal;line-height:1.25;padding:14px 18px;color:#fff}
+.btn--call .call-num{white-space:nowrap;color:#fff;font-family:var(--body);font-weight:700;font-size:16px;letter-spacing:0;margin:0}
 .btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
 .btn--ghost:hover{background:var(--bone);border-color:var(--ink)}
@@ -132,8 +134,10 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .tier--pick{border-color:var(--accent);position:relative}
 .tier--pick::after{content:"Core plan";position:absolute;top:-11px;left:24px;background:var(--accent);color:#fff;
   font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:var(--pill)}
-.tier .amt{font-family:var(--display);font-weight:800;font-size:27px;margin:6px 0 2px}
-.tier .per{font-size:13px;color:var(--muted);margin-bottom:14px}
+.tier .amt{font-family:var(--display);font-weight:800;font-size:27px;letter-spacing:-.03em;margin:6px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:.12em .4em}
+.tier .amt span{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:0;color:var(--soft);white-space:nowrap}
+.tier .amt:has(+ .per){margin-bottom:2px}
+.tier .per{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:14px}
 .tier ul{list-style:none;padding:0;margin:0;font-size:15px;color:var(--soft)}
 .tier li{padding:6px 0 6px 20px;position:relative}
 .tier li::before{content:"·";position:absolute;left:6px;font-weight:800;color:var(--accent)}
@@ -149,6 +153,13 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";float:right;color:var(--accent);font-weight:800}
 details[open] summary::after{content:"–"}
 details p{margin:12px 0 0;color:var(--muted)}
+#plan-scope{padding:18px 0 28px}
+#plan-scope > summary{padding-bottom:4px}
+#plan-scope h3{margin:36px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+#plan-scope > summary + h3{margin-top:20px;padding-top:0;border-top:0}
+#plan-scope p{margin:10px 0 0}
+#plan-scope p + p{margin-top:10px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 
 /* final + footer */
 .final{background:var(--ink);color:#fff;padding:56px 0;margin-top:56px;text-align:center}
@@ -165,6 +176,9 @@ footer a{color:var(--muted);text-decoration:underline}
   .hero{padding:32px 0 0}
   .band,.price,.final{padding:40px 0;margin-top:40px}
   .lede{max-width:none}
+}
+@media (max-width:639px){
+  .faq-grid{grid-template-columns:1fr}
 }
 </style>
 <script type="application/ld+json">
@@ -206,7 +220,7 @@ footer a{color:var(--muted);text-decoration:underline}
       <div id="step1">
         <h2>Book your 15-minute call</h2>
         <p class="sub">We will tell you what we would look at first, and what it costs. No obligation.</p>
-        <form id="leadForm" novalidate>
+        <form id="leadForm" action="https://formsubmit.co/hello@pinktax.com.au" method="post" novalidate>
           <label for="name">Your name</label>
           <input id="name" name="name" autocomplete="name" required>
 
@@ -234,6 +248,9 @@ footer a{color:var(--muted);text-decoration:underline}
           <textarea id="pain" name="pain" rows="3" placeholder="Cash never matches the P&amp;L, wages feel high, BAS is late, thinking about changing accountants…"></textarea>
 
           <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="Website call request">
+          <input type="hidden" name="_next" value="https://pinktax.com.au/margin/thanks/">
+          <input type="hidden" name="_captcha" value="false">
 
           <p class="err" id="err">Please complete the highlighted fields.</p>
           <p class="hint">We use your details to answer this enquiry. We use AI and automated tools in handling enquiries. See our <a href="/privacy/">Privacy page</a>.</p>
@@ -247,7 +264,7 @@ footer a{color:var(--muted);text-decoration:underline}
         <div class="ok">✓</div>
         <h2>Got it. Pink will be in touch to lock in a time.</h2>
         <p class="sub">Your details are with us, so there is nothing else to fill in. Within one business day you will get a call or an email with two times to choose from.</p>
-        <a class="btn btn--wide" href="tel:+61735446386" data-ev="call_click">Rather do it now? Call (07) 3544 6386</a>
+        <a class="btn btn--wide btn--call" href="tel:+61735446386" data-ev="call_click"><span>Rather do it now?</span><span class="call-num">Call (07) 3544 6386</span></a>
         <p class="hint">In the middle of service? Reply to our email with a time that suits and we will work around it.</p>
       </div>
     </div>
@@ -276,26 +293,25 @@ footer a{color:var(--muted);text-decoration:underline}
     <div class="tiers">
       <div class="tier">
         <h3>Compliance Foundations</h3>
-        <div class="amt">$550 <span style="font-size:15px;font-weight:600">plus GST</span></div>
-        <div class="per">a month</div>
+        <div class="amt">$550 <span>+ GST/mo</span></div>
         <ul><li>Financial statements, business tax return, BAS and IAS</li><li>ASIC annual review for one entity</li><li>Quarterly review, from a file already in order</li><li>Up to 150 transactions a month, up to 5 staff, one location</li><li>No bookkeeping, payroll or advisory call</li></ul>
       </div>
       <div class="tier tier--pick">
         <h3>Hospitality Margin Protection</h3>
-        <div class="amt">$990 <span style="font-size:15px;font-weight:600">plus GST</span></div>
-        <div class="per">a month, per venue</div>
+        <div class="amt">$990 <span>+ GST/mo</span></div>
+        <div class="per">per venue</div>
         <ul><li>Monthly bookkeeping and payroll for up to 5 staff</li><li>Monthly margin review, the four questions</li><li>BAS, IAS, FBT, statements and the business tax return</li><li>Up to two owners' individual tax returns</li><li>Up to 200 transactions a month, one venue</li></ul>
       </div>
       <div class="tier">
         <h3>Weekly Visibility</h3>
-        <div class="amt">$1,950 <span style="font-size:15px;font-weight:600">plus GST</span></div>
-        <div class="per">a month, per venue</div>
+        <div class="amt">$1,950 <span>+ GST/mo</span></div>
+        <div class="per">per venue</div>
         <ul><li>Everything in Margin Protection</li><li>Weekly financial snapshots and payroll tracking</li><li>A simple weekly dashboard</li><li>A monthly 30-minute management call</li></ul>
       </div>
       <div class="tier">
         <h3>Ready to Scale</h3>
-        <div class="amt">From $3,500 <span style="font-size:15px;font-weight:600">plus GST</span></div>
-        <div class="per">a month, per venue, application only</div>
+        <div class="amt">From $3,500 <span>+ GST/mo</span></div>
+        <div class="per">per venue, application only</div>
         <ul><li>Everything in Weekly Visibility</li><li>Rolling cashflow forecasting and scenarios</li><li>Quarterly strategy session</li><li>Quoted after an application and a scoping call</li></ul>
       </div>
     </div>
@@ -307,7 +323,7 @@ footer a{color:var(--muted);text-decoration:underline}
       <h3>Hospitality Margin Protection</h3>
       <p>Includes monthly bookkeeping in a controlled scope, payroll for up to 5 staff including STP, and the monthly Margin Protection review. Financial statements, BAS, IAS, FBT, the business tax return, the ASIC annual review for one entity, and up to two owners' individual tax returns. A single venue, up to 200 transactions a month.</p>
       <p>Does not include forecasting, growth modelling, weekly reporting, unlimited calls, or a standing meeting.</p>
-      <p>On Hospitality Margin Protection, payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review that plan once you reach 10 to 15 staff. Weekly Visibility and Ready to Scale include payroll with no extra-employee charge.</p>
+      <p>On Hospitality Margin Protection, payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review Hospitality Margin Protection once you reach 10 to 15 staff. Weekly Visibility and Ready to Scale include payroll with no extra-employee charge.</p>
       <h3>Weekly Visibility</h3>
       <p>Includes everything in Hospitality Margin Protection, plus weekly snapshots of wages %, sales against labour and cost drift, weekly payroll and super tracking, a simple weekly dashboard, a monthly 30-minute management call, and early-warning commentary.</p>
       <p>Does not include rolling forecasts, scenario modelling, strategy sessions, or investor material.</p>
@@ -322,7 +338,7 @@ footer a{color:var(--muted);text-decoration:underline}
 <section class="wrap" style="padding:8px 20px 0">
   <h2>Where margin usually leaks.</h2>
   <p>Three ordinary causes show up again and again in hospitality: shift design that puts staff on before the trade arrives, food waste nobody measures, and trading hours that cost more to stay open than they bring in. We look for them in your own numbers every month. What we find in your venue will be different, and we do not promise a result.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">
+  <div class="faq-grid">
     <div>
       <details open><summary>Do you only work with hospitality?</summary><p>For the monthly margin work, yes. Caf&eacute;s, restaurants, bars and multi-venue groups. An air conditioning, electrical or construction service business is looked after at <a href="https://www.serviceprofit.com.au/">serviceprofit.com.au</a>.</p></details>
       <details><summary>I am not in Brisbane. Does that matter?</summary><p>No. The office is in Brendale and we work with venues Australia wide. Everything runs on Xero and video calls; site visits are for Brisbane and South East Queensland.</p></details>
@@ -347,7 +363,7 @@ footer a{color:var(--muted);text-decoration:underline}
 
 <footer>
   <div class="wrap">
-    Pink Accounting &amp; Tax Solutions Pty Ltd · Shop 15A/18-22 Kremzow Rd, Brendale QLD 4500 · (07) 3544 6386 · hello@pinktax.com.au<br>
+    Pink Accounting &amp; Tax Solutions Pty Ltd · Shop 15A/18-22 Kremzow Rd, Brendale QLD 4500 · (07) 3544 6386 · <a href="mailto:hello@pinktax.com.au">hello@pinktax.com.au</a><br>
     Prefer to text? Message us on WhatsApp at <a href="https://wa.me/61452522570" rel="noopener">0452 522 570</a>.<br>
     <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/working-with-us/">Your rights</a> · <a href="/">pinktax.com.au</a>
     <div class="legal">Registered Tax Agent 26284368. General information only. It does not take your circumstances into account and is not personal financial product advice. Pink Accounting &amp; Tax Solutions Pty Ltd does not hold an Australian Financial Services Licence. Fee examples are current at the date of publication and are quoted in writing before any engagement begins.<br>Liability limited by a scheme approved under Professional Standards Legislation.</div>
@@ -379,12 +395,16 @@ footer a{color:var(--muted);text-decoration:underline}
     book:{e:'Registered tax agent',h:'Books you can actually make a decision from.',
       s:'Xero bookkeeping, payroll and STP coded from source documents, never guessed off the bank feed. BAS lodged on time.'},
     tax:{e:'Registered Tax Agent 26284368',h:'Tax handled through the year, not sprung on you in July.',
-      s:'The business tax return, up to two owners' individual tax returns, BAS and IAS, and tax planning while there is still time to act on it.'},
+      s:"The business tax return, up to two owners' individual tax returns, BAS and IAS, and tax planning while there is still time to act on it."},
     switch:{e:'Changing accountants',h:'Changing accountants is a form and a phone call.',
       s:'We request your records, review what we find and tell you plainly. You never have to have the awkward conversation.'}
   };
   if(s&&V[s]){document.getElementById('eyebrow').innerHTML=V[s].e;
     document.getElementById('hl').textContent=V[s].h;document.getElementById('sub').textContent=V[s].s;}
+  if(q.get('sent')==='1'){
+    document.getElementById('step1').style.display='none';
+    document.getElementById('step2').style.display='block';
+  }
 
   function ev(name,params){
     try{ if(window.gtag){ gtag('event',name,params||{}); } }catch(e){}
@@ -431,6 +451,7 @@ footer a{color:var(--muted);text-decoration:underline}
       window.location.href='mailto:hello@pinktax.com.au?subject='+
         encodeURIComponent('Website call request - '+(d.venue||d.name))+'&body='+encodeURIComponent(body);
     }
+    delete d._next;
     d._template='table'; d._captcha='false'; d._subject='Website call request - '+(d.venue||d.name||'');
     var sb=document.getElementById('submitBtn'); if(sb){ sb.disabled=true; sb.textContent='Sending\u2026'; }
     fetch(CFG.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
