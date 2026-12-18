@@ -235,6 +235,9 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 .tier .tname{font-weight:600}
 .tier .tprice{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.1;letter-spacing:-.03em;margin:10px 0 2px;font-variant-numeric:tabular-nums;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:.12em .4em}
 .tier .tprice small{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:0;color:var(--soft);white-space:nowrap}
+@media (max-width:480px){
+  #pink-pricing .tprice{flex-direction:column;align-items:flex-start;gap:4px}
+}
 .price-fig{font-family:var(--display);font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .tier p{font-size:.9rem;color:var(--soft);margin-top:8px}
 
@@ -954,6 +957,25 @@ a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible{
 .hook{font-weight:700;font-size:clamp(1.25rem,2.3vw,1.7rem);line-height:1.25;letter-spacing:-.015em;color:#D8124B;margin:10px 0 4px;text-wrap:balance}
 .trust-line{margin:14px 0 0;font-size:.86rem;line-height:1.5;color:#5b5b63;max-width:40em}
 .entity{margin:12px 0 0;font-size:.92rem;line-height:1.55;color:#3f3f46;max-width:46em}
+
+/* Redirect stubs. The message sits in the middle and the footer is the bottom of the viewport. */
+body.stub{min-height:100vh;display:flex;flex-direction:column}
+body.stub main{flex:1 0 auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:72px 20px 48px}
+body.stub main .wrap{max-width:34em;margin-inline:auto}
+body.stub h1{font-size:clamp(1.85rem,4vw,2.4rem);margin:0 0 14px;line-height:1.15}
+body.stub .lead{font-size:1.15rem;line-height:1.55;margin:0 auto 8px}
+body.stub .cta{justify-content:center}
+body.stub .foot{margin-top:0}
+body.stub .foot .stub-mail{margin:18px 0 0}
+body.stub .foot .stub-mail a{display:inline;color:#fff;text-decoration:underline;text-underline-offset:3px}
+body.stub .foot .text-invite a{white-space:nowrap}
+
+.thanks{max-width:36em;margin-inline:auto;text-align:center}
+.thanks h1{font-size:clamp(1.85rem,4vw,2.6rem);margin:0 0 14px}
+.thanks .lead{margin-inline:auto}
+.thanks .cta{justify-content:center}
+.thanks-call{flex-direction:column;white-space:normal;gap:2px;line-height:1.3;padding:14px 26px}
+.thanks-call .call-num{white-space:nowrap;color:#fff}
 .book-notice{margin:0 0 14px;font-size:.92rem;line-height:1.5;color:#3f3f46;max-width:46em}
 .book-notice a{text-decoration:underline;text-underline-offset:3px}
 .page .trust-line{margin-bottom:8px}

@@ -82,8 +82,8 @@ header{border-bottom:1px solid var(--line);background:var(--paper);position:stic
 .btn:hover{background:var(--accent-deep)}
 .btn:active{transform:translateY(1px)}
 .btn--wide{width:100%}
-.btn--call{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:.4em;row-gap:2px;white-space:normal;line-height:1.25;padding:14px 18px}
-.btn--call .num{white-space:nowrap}
+.btn--call{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:.4em;row-gap:2px;white-space:normal;line-height:1.25;padding:14px 18px;color:#fff}
+.btn--call .call-num{white-space:nowrap;color:#fff;font-family:var(--body);font-weight:700;font-size:16px;letter-spacing:0;margin:0}
 .btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
 .btn--ghost:hover{background:var(--bone);border-color:var(--ink)}
@@ -249,7 +249,7 @@ footer a{color:var(--muted);text-decoration:underline}
 
           <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="_subject" value="Website call request">
-          <input type="hidden" name="_next" value="https://pinktax.com.au/margin/?sent=1">
+          <input type="hidden" name="_next" value="https://pinktax.com.au/margin/thanks/">
           <input type="hidden" name="_captcha" value="false">
 
           <p class="err" id="err">Please complete the highlighted fields.</p>
@@ -264,7 +264,7 @@ footer a{color:var(--muted);text-decoration:underline}
         <div class="ok">✓</div>
         <h2>Got it. Pink will be in touch to lock in a time.</h2>
         <p class="sub">Your details are with us, so there is nothing else to fill in. Within one business day you will get a call or an email with two times to choose from.</p>
-        <a class="btn btn--wide btn--call" href="tel:+61735446386" data-ev="call_click"><span>Rather do it now?</span><span class="num">Call (07) 3544 6386</span></a>
+        <a class="btn btn--wide btn--call" href="tel:+61735446386" data-ev="call_click"><span>Rather do it now?</span><span class="call-num">Call (07) 3544 6386</span></a>
         <p class="hint">In the middle of service? Reply to our email with a time that suits and we will work around it.</p>
       </div>
     </div>

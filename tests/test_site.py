@@ -842,7 +842,12 @@ def test_ad_page_counts_a_lead_only_when_it_was_sent():
     assert "FORM_ENDPOINT: 'https://formsubmit.co/ajax/hello@pinktax.com.au'" in m
     assert 'action="https://formsubmit.co/hello@pinktax.com.au"' in m
     assert 'method="post"' in m
-    assert 'name="_next" value="https://pinktax.com.au/margin/?sent=1"' in m
+    assert 'name="_next" value="https://pinktax.com.au/margin/thanks/"' in m
+    thanks = (ROOT / "margin" / "thanks" / "index.html").read_text(encoding="utf-8")
+    assert 'content="noindex' in thanks
+    assert "Got it. Pink will be in touch to lock in a time." in thanks
+    assert 'href="https://wa.me/61452522570"' in thanks
+    assert 'href="tel:+61735446386"' in thanks
     assert 'name="_subject" value="Website call request"' in m
     assert 'name="company_website"' in m
     assert "e.preventDefault()" in m
