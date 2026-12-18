@@ -58,6 +58,7 @@ def test_urls_exist():
         "404.html",
         "sitemap.xml",
         "robots.txt",
+        "llms.txt",
     ):
         assert (ROOT / rel).exists(), rel
 
@@ -98,7 +99,9 @@ def org_nodes(text):
     nodes = []
     for raw in re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', text, re.S):
         node = json.loads(raw)
-        if node.get("@type") == "AccountingService":
+        kind = node.get("@type")
+        kinds = kind if isinstance(kind, list) else [kind]
+        if "AccountingService" in kinds:
             nodes.append(node)
     return nodes
 
@@ -118,6 +121,12 @@ def test_schema_org_node_matches_identity():
         nodes = org_nodes((ROOT / rel).read_text(encoding="utf-8"))
         assert len(nodes) == 1, rel
         n = nodes[0]
+        assert n["@type"] == ["AccountingService", "LocalBusiness"], rel
+        assert n["areaServed"] == [
+            {"@type": "City", "name": "Brisbane"},
+            {"@type": "AdministrativeArea", "name": "South East Queensland"},
+        ], rel
+        assert "https://www.linkedin.com/company/pinkaccountingtax/" in n["sameAs"], rel
         assert n["name"] == IDENTITY["public_name"] == "Pink Accounting", rel
         assert n["@id"] == IDENTITY["schema"]["organization_id"], rel
         assert n["legalName"] == IDENTITY["legal"]["entity"], rel
@@ -267,10 +276,15 @@ def test_counter_fallback_matches_target():
 
 def test_stars_are_svg_not_glyphs():
     # Neither Montserrat nor Manrope contains U+2605, so the character would
-    # render in a system fallback face.
+    # render in a system fallback face. The three named reviews stay until
+    # Pink decides whether to remove them. The undated "5.0" rating does not.
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     assert "★" not in html
     assert html.count('<svg class="stars"') == 3
+    assert "Rated 5.0" not in html
+    assert "5.0" not in html
+    for name in ("Nam Tran", "Trieu Dinh", "Nhi Mortimore"):
+        assert name in html
 
 
 def test_no_synthesised_font_weights():
@@ -666,7 +680,7 @@ def test_paid_landing_page_feeds_both_platforms():
     # Venue takings are collected on this page. The mailto fallback keeps them
     # in the visitor's own mail client. If a FORM_ENDPOINT is ever wired, that
     # decision needs a human looking at where a venue's sales figure lands.
-    assert "mailto:admin@pinktax.com.au" in lp, "lead fallback relay changed"
+    assert "mailto:hello@pinktax.com.au" in lp, "lead fallback relay changed"
 
 
 def test_identity_first_on_every_first_screen():
@@ -677,8 +691,11 @@ def test_identity_first_on_every_first_screen():
         text = (ROOT / rel).read_text(encoding="utf-8")
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", text, re.S).group(1)
         assert h1 == "Accountants, bookkeepers and tax agents for hospitality", rel
-        # The H1 says who we are, so the line under the buttons carries the offer.
-        assert 'class="trust-line">Accountants, bookkeepers and tax agents for hospitality, plus tax returns' in text, rel
+        # The H1 says who we are. The line under the buttons names the firm
+        # and the firm tax agent number, and does not offer personal returns.
+        assert 'class="trust-line">Accountants, bookkeepers and tax agents for hospitality. Pink Accounting' in text, rel
+        assert "plus tax returns" not in text, rel
+        assert "sole trader" not in text, rel
     margin = (ROOT / "margin" / "index.html").read_text(encoding="utf-8")
     assert 'class="hook" id="hl"' in margin, "ad message match must target the hook, not the H1"
     for p in PAGES:
@@ -714,7 +731,7 @@ def test_ad_page_counts_a_lead_only_when_it_was_sent():
     # 24 Sep 2026: the /margin/ form had no endpoint, opened a mail app and
     # still told the visitor "your details are with us" and fired a Lead.
     m = (ROOT / "margin" / "index.html").read_text(encoding="utf-8")
-    assert "FORM_ENDPOINT: 'https://formsubmit.co/ajax/admin@pinktax.com.au'" in m
+    assert "FORM_ENDPOINT: 'https://formsubmit.co/ajax/hello@pinktax.com.au'" in m
     assert "setTimeout(done" not in m and "catch(function(){ done(); })" not in m
     assert "String(j.success)==='false'" in m and 'id="sendFail"' in m
     assert "offshore" not in m
@@ -726,6 +743,119 @@ def test_no_implied_contrast_lines():
         for phrase in ("ticket queue", "a queue", "easier than staying put", "not a service", "honest tiering"):
             assert phrase not in text, (rel, phrase)
 
+
+
+def test_public_claims_match_the_fee_menu():
+    # Website fix list, Dec 2026. Unverified savings, an undated Google
+    # rating, the personal tax-agent number and personal-return wording
+    # stay off every page. Pink confirmed the $25 extra-employee sentence
+    # on 18 Dec 2026. It stays on Hospitality Margin Protection.
+    for p in PAGES:
+        text = p.read_text(encoding="utf-8")
+        assert "26258598" not in text, p
+        assert "$70,000" not in text and "70000" not in text, p
+        assert "plus tax returns for individuals and sole traders" not in text, p
+        assert "5.0" not in text, p
+        assert "A principal who answers the phone" not in text, p
+        # The only WhatsApp wording Pink approved is an invitation to text
+        # 0452 522 570. It is not a plan inclusion and not a promise that
+        # someone replies between meetings.
+        if "WhatsApp" in text or "whatsapp" in text:
+            assert "https://wa.me/61452522570" in text, p
+            assert "0452 522 570" in text, p
+            assert "Prefer to text?" in text, p
+            assert "between meetings" not in text.lower(), p
+            assert "directly on WhatsApp" not in text, p
+    # Pink confirmed this fee on 18 Dec 2026 for payroll above five staff
+    # on Hospitality Margin Protection. Do not remove it.
+    assert "$25 + GST per extra employee per month" in (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "$25 + GST per extra employee per month" in (ROOT / "hospitality-payroll" / "index.html").read_text(encoding="utf-8")
+    liability = "Liability limited by a scheme approved under Professional Standards Legislation."
+    invite = 'href="https://wa.me/61452522570"'
+    for p in PAGES:
+        text = p.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in text:
+            continue
+        if "<footer" not in text:
+            continue
+        assert liability in text, p
+        assert "Claims on this site last reviewed" not in text, p
+        assert invite in text, p
+    book = (ROOT / "book" / "index.html").read_text(encoding="utf-8")
+    assert "https://api.leadconnectorhq.com/widget/bookings/call-with-pinky" in book
+    assert invite in book
+    assert invite in (ROOT / "contact" / "index.html").read_text(encoding="utf-8")
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    for snippet in (
+        "$550",
+        "$990",
+        "$1,950",
+        "$3,500",
+        "Compliance Foundations",
+        "Hospitality Margin Protection",
+        "Weekly Visibility",
+        "Ready to Scale",
+        "plus GST a month",
+        "Application only",
+        "Business clients only",
+        "Four questions answered every month",
+        "Where margin usually leaks.",
+        "A registered tax agent who prepares and lodges your returns",
+        "We use AI and automated tools in our work, always under human review.",
+        "Huong Bui, Founder.",
+        "Master of Professional Accounting (Griffith)",
+        "Nam Tran",
+    ):
+        assert snippet in home, snippet
+    book = (ROOT / "book" / "index.html").read_text(encoding="utf-8")
+    notice = "We use your details to answer this enquiry. We use AI and automated tools in handling enquiries."
+    assert notice in book
+    assert book.index(notice) < book.index('data-event="book-calendar"')
+    assert 'href="/privacy/"' in book[book.index(notice):book.index('data-event="book-calendar"')]
+    feedback = (ROOT / "feedback" / "index.html").read_text(encoding="utf-8")
+    assert "Happy with Pink" not in feedback
+    assert "Something we could do better" not in feedback
+    assert "Leave a Google review" in feedback
+    assert 'href="mailto:hello@pinktax.com.au?subject=Feedback%20for%20Pink"' in feedback
+    assert "amelia@pinktax.com.au" not in feedback
+    assert ">Email Pink</a>" in feedback
+    nav = (ROOT / "nav.js").read_text(encoding="utf-8")
+    assert "https://formsubmit.co/ajax/hello@pinktax.com.au" in nav
+    assert "mailto:hello@pinktax.com.au" in nav
+    assert "admin@pinktax.com.au" not in nav
+
+
+def test_llms_txt_is_public_and_limited_to_known_facts():
+    # /llms.txt is for answer engines. It states the firm, the hospitality
+    # plans and where the other niche goes. It does not carry a saving, a
+    # rating, or the personal tax agent number.
+    text = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    for snippet in (
+        "Pink Accounting & Tax Solutions Pty Ltd",
+        "hospitality",
+        "Brisbane",
+        "South East Queensland",
+        "26284368",
+        "Compliance Foundations $550",
+        "Hospitality Margin Protection $990 per venue",
+        "Weekly Visibility $1,950 per venue",
+        "Ready to Scale from $3,500 per venue",
+        "plus GST per month",
+        "Venues elsewhere in Australia",
+        "hello@pinktax.com.au",
+        "https://www.serviceprofit.com.au/",
+        "HVAC",
+        "construction companies",
+    ):
+        assert snippet in text, snippet
+    for banned in ("26258598", "$70,000", "5.0", "sole trader"):
+        assert banned not in text, banned
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    assert "Disallow: /llms.txt" not in robots
+    assert "Disallow: /" not in robots
+    # The sitemap lists HTML pages only, so a text file is not added to it.
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    assert ".txt" not in sitemap
 
 
 def test_headings_do_not_skip_a_level():

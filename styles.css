@@ -317,6 +317,8 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 .foot a:hover{color:#fff}
 .foot .legal{margin-top:40px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:.85rem;color:rgba(255,255,255,.62);line-height:1.7}
 .foot .legal a{display:inline;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot .text-invite{margin-top:12px;font-size:.85rem;line-height:1.5;color:rgba(255,255,255,.78)}
+.foot .text-invite a{display:inline;padding:0;color:#fff;text-decoration:underline;text-underline-offset:3px}
 .foot .social-line{margin-top:10px;font-size:.8rem;color:rgba(255,255,255,.55)}
 .foot .social-line a{display:inline;padding:0;color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:3px}
 .foot .sister-line{margin-top:10px;font-size:.8rem;color:rgba(255,255,255,.55)}
@@ -743,7 +745,7 @@ a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible{
   padding:clamp(26px,3vw,38px) 0;
 }
 .counts{
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(3,1fr);
   gap:clamp(18px,2.4vw,34px);margin:0;
 }
 .counts > div{
@@ -946,6 +948,9 @@ a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible{
 /* Identity first, 3-second fixes (HB 24 Sep 2026) */
 .hook{font-weight:700;font-size:clamp(1.25rem,2.3vw,1.7rem);line-height:1.25;letter-spacing:-.015em;color:#D8124B;margin:10px 0 4px;text-wrap:balance}
 .trust-line{margin:14px 0 0;font-size:.86rem;line-height:1.5;color:#5b5b63;max-width:40em}
+.entity{margin:12px 0 0;font-size:.92rem;line-height:1.55;color:#3f3f46;max-width:46em}
+.book-notice{margin:0 0 14px;font-size:.92rem;line-height:1.5;color:#3f3f46;max-width:46em}
+.book-notice a{text-decoration:underline;text-underline-offset:3px}
 .page .trust-line{margin-bottom:8px}
 .call-icon{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#ED1651;color:#fff}
 .call-icon svg{width:20px;height:20px}
