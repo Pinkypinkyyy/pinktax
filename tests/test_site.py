@@ -551,7 +551,7 @@ def test_homepage_scope_is_a_short_line_and_a_real_link():
     assert "What the plans above compliance add" not in home
     assert "The scope and limits of all four plans are set out below." not in home
     fee_line = (
-        "On Hospitality Margin Protection, payroll above five staff is $25 + GST per extra employee per month, "
+        "On Hospitality Margin Protection, payroll above 5 staff is $25 + GST per extra employee per month, "
         "unless you move up to the higher tier. Weekly Visibility and Ready to Scale include payroll with no extra-employee charge."
     )
     note = (
@@ -886,15 +886,15 @@ def test_public_claims_match_the_fee_menu():
             assert "Prefer to text?" in text, p
             assert "between meetings" not in text.lower(), p
             assert "directly on WhatsApp" not in text, p
-    # Pink confirmed this fee on 18 Dec 2026 for payroll above five staff
+    # Pink confirmed this fee on 18 Dec 2026 for payroll above 5 staff
     # on Hospitality Margin Protection only. A fee sentence names that plan,
     # or says "that plan" when the sentence before it has just named
     # Hospitality Margin Protection. It must not read as a charge on
     # Compliance Foundations, Weekly Visibility or Ready to Scale. Do not
     # remove the fee, and do not add Job Profit.
     fee = "$25 + GST per extra employee per month"
-    named = "On Hospitality Margin Protection, payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier."
-    named_faq = "Above five staff, Hospitality Margin Protection has a fee of $25 + GST per extra employee per month, unless you move up to the higher tier."
+    named = "On Hospitality Margin Protection, payroll above 5 staff is $25 + GST per extra employee per month, unless you move up to the higher tier."
+    named_faq = "Above 5 staff, Hospitality Margin Protection has a fee of $25 + GST per extra employee per month, unless you move up to the higher tier."
     no_extra = "Weekly Visibility and Ready to Scale include payroll with no extra-employee charge."
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     payroll = (ROOT / "hospitality-payroll" / "index.html").read_text(encoding="utf-8")
@@ -923,7 +923,7 @@ def test_public_claims_match_the_fee_menu():
     sources = list(ROOT.rglob("*.html")) + list(ROOT.rglob("*.txt")) + list((ROOT / "tools").glob("*.py"))
     for path in sources:
         text = path.read_text(encoding="utf-8")
-        assert "Payroll above five staff is $25" not in text, path
+        assert "Payroll above 5 staff is $25" not in text, path
         assert "Above that, there is a fee of $25" not in text, path
         if fee not in text:
             continue
@@ -1004,6 +1004,32 @@ def test_every_html_page_carries_the_liability_sentence():
         footers = re.findall(r"<footer\b[\s\S]*?</footer>", text)
         assert footers, f"{p.relative_to(ROOT)} has no footer"
         assert any(sentence in foot for foot in footers), p.relative_to(ROOT)
+
+
+def test_staff_limit_uses_a_digit_and_sits_on_margin_protection():
+    # "five staff" is the old wording. The $990 plan states its limit under the price.
+    banned = "five staff"
+    files = list(ROOT.rglob("*.html")) + list(ROOT.rglob("*.txt")) + list(ROOT.rglob("*.json"))
+    files += list((ROOT / "tools").glob("*.py"))
+    for path in files:
+        assert banned not in path.read_text(encoding="utf-8").lower(), path.relative_to(ROOT)
+    line = "Covers up to 5 staff"
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    feat = home[home.index('<div class="feat">'):home.index('<div class="tiers">')]
+    assert line in feat
+    for card in re.findall(r'<article class="tier">(.*?)</article>', home, re.S):
+        if "Hospitality Margin Protection" in card and "$990" in card:
+            assert line in card
+        else:
+            assert line not in card
+    margin = (ROOT / "margin" / "index.html").read_text(encoding="utf-8")
+    pick = re.search(r'<div class="tier tier--pick">(.*)</div>\s*<div class="tier">', margin, re.S)
+    assert pick and "$990" in pick.group(1) and line in pick.group(1)
+    for path in ROOT.rglob("*.html"):
+        text = path.read_text(encoding="utf-8")
+        if 'class="price-fig">$990 + GST/mo</span>' not in text:
+            continue
+        assert line in text, path.relative_to(ROOT)
 
 
 def test_llms_txt_is_public_and_limited_to_known_facts():
