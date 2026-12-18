@@ -54,7 +54,7 @@ window.PINK_CFG = {
   --wrap:1120px; --radius:22px; --pill:999px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin:0 0 .5em;line-height:1.1}
@@ -149,6 +149,13 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";float:right;color:var(--accent);font-weight:800}
 details[open] summary::after{content:"–"}
 details p{margin:12px 0 0;color:var(--muted)}
+#plan-scope{padding:18px 0 28px;scroll-margin-top:96px}
+#plan-scope > summary{padding-bottom:4px}
+#plan-scope h3{margin:36px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+#plan-scope > summary + h3{margin-top:20px;padding-top:0;border-top:0}
+#plan-scope p{margin:10px 0 0}
+#plan-scope p + p{margin-top:10px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 
 /* final + footer */
 .final{background:var(--ink);color:#fff;padding:56px 0;margin-top:56px;text-align:center}
@@ -165,6 +172,9 @@ footer a{color:var(--muted);text-decoration:underline}
   .hero{padding:32px 0 0}
   .band,.price,.final{padding:40px 0;margin-top:40px}
   .lede{max-width:none}
+}
+@media (max-width:639px){
+  .faq-grid{grid-template-columns:1fr}
 }
 </style>
 <script type="application/ld+json">
@@ -206,7 +216,7 @@ footer a{color:var(--muted);text-decoration:underline}
       <div id="step1">
         <h2>Book your 15-minute call</h2>
         <p class="sub">We will tell you what we would look at first, and what it costs. No obligation.</p>
-        <form id="leadForm" novalidate>
+        <form id="leadForm" method="post" novalidate>
           <label for="name">Your name</label>
           <input id="name" name="name" autocomplete="name" required>
 
@@ -322,7 +332,7 @@ footer a{color:var(--muted);text-decoration:underline}
 <section class="wrap" style="padding:8px 20px 0">
   <h2>Where margin usually leaks.</h2>
   <p>Three ordinary causes show up again and again in hospitality: shift design that puts staff on before the trade arrives, food waste nobody measures, and trading hours that cost more to stay open than they bring in. We look for them in your own numbers every month. What we find in your venue will be different, and we do not promise a result.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">
+  <div class="faq-grid">
     <div>
       <details open><summary>Do you only work with hospitality?</summary><p>For the monthly margin work, yes. Caf&eacute;s, restaurants, bars and multi-venue groups. An air conditioning, electrical or construction service business is looked after at <a href="https://www.serviceprofit.com.au/">serviceprofit.com.au</a>.</p></details>
       <details><summary>I am not in Brisbane. Does that matter?</summary><p>No. The office is in Brendale and we work with venues Australia wide. Everything runs on Xero and video calls; site visits are for Brisbane and South East Queensland.</p></details>
@@ -347,7 +357,7 @@ footer a{color:var(--muted);text-decoration:underline}
 
 <footer>
   <div class="wrap">
-    Pink Accounting &amp; Tax Solutions Pty Ltd · Shop 15A/18-22 Kremzow Rd, Brendale QLD 4500 · (07) 3544 6386 · hello@pinktax.com.au<br>
+    Pink Accounting &amp; Tax Solutions Pty Ltd · Shop 15A/18-22 Kremzow Rd, Brendale QLD 4500 · (07) 3544 6386 · <a href="mailto:hello@pinktax.com.au">hello@pinktax.com.au</a><br>
     Prefer to text? Message us on WhatsApp at <a href="https://wa.me/61452522570" rel="noopener">0452 522 570</a>.<br>
     <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/working-with-us/">Your rights</a> · <a href="/">pinktax.com.au</a>
     <div class="legal">Registered Tax Agent 26284368. General information only. It does not take your circumstances into account and is not personal financial product advice. Pink Accounting &amp; Tax Solutions Pty Ltd does not hold an Australian Financial Services Licence. Fee examples are current at the date of publication and are quoted in writing before any engagement begins.<br>Liability limited by a scheme approved under Professional Standards Legislation.</div>
@@ -379,7 +389,7 @@ footer a{color:var(--muted);text-decoration:underline}
     book:{e:'Registered tax agent',h:'Books you can actually make a decision from.',
       s:'Xero bookkeeping, payroll and STP coded from source documents, never guessed off the bank feed. BAS lodged on time.'},
     tax:{e:'Registered Tax Agent 26284368',h:'Tax handled through the year, not sprung on you in July.',
-      s:'The business tax return, up to two owners' individual tax returns, BAS and IAS, and tax planning while there is still time to act on it.'},
+      s:"The business tax return, up to two owners' individual tax returns, BAS and IAS, and tax planning while there is still time to act on it."},
     switch:{e:'Changing accountants',h:'Changing accountants is a form and a phone call.',
       s:'We request your records, review what we find and tell you plainly. You never have to have the awkward conversation.'}
   };

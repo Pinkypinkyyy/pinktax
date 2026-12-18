@@ -556,7 +556,7 @@ def test_homepage_scope_is_a_short_line_and_a_real_link():
     )
     note = (
         "ASIC's own fees are paid by your company directly to ASIC. "
-        "We review that plan once you reach 10 to 15 staff. "
+        "We review Hospitality Margin Protection once you reach 10 to 15 staff. "
         "Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start."
     )
     fnote = re.search(r'<p class="fnote">(.*?)</p>', home, re.S).group(1)
@@ -892,7 +892,7 @@ def test_public_claims_match_the_fee_menu():
     # in the featured $990 note.
     assert home.count(named) == 1
     assert home.count("$25 + GST") == 1
-    assert "We review that plan once you reach 10 to 15 staff." in home
+    assert "We review Hospitality Margin Protection once you reach 10 to 15 staff." in home
     assert no_extra in home
     assert named in payroll and no_extra in payroll
     assert payroll.count(named_faq) == 2
