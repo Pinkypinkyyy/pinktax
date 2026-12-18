@@ -767,9 +767,34 @@ def test_public_claims_match_the_fee_menu():
             assert "between meetings" not in text.lower(), p
             assert "directly on WhatsApp" not in text, p
     # Pink confirmed this fee on 18 Dec 2026 for payroll above five staff
-    # on Hospitality Margin Protection. Do not remove it.
-    assert "$25 + GST per extra employee per month" in (ROOT / "index.html").read_text(encoding="utf-8")
-    assert "$25 + GST per extra employee per month" in (ROOT / "hospitality-payroll" / "index.html").read_text(encoding="utf-8")
+    # on Hospitality Margin Protection only. The sentence has to name that
+    # plan. It must not read as a charge on Compliance Foundations, Weekly
+    # Visibility or Ready to Scale. Do not remove the fee, and do not add
+    # Job Profit.
+    fee = "$25 + GST per extra employee per month"
+    named = "On Hospitality Margin Protection, payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier."
+    named_faq = "Above that, on Hospitality Margin Protection, there is a fee of $25 + GST per extra employee per month, unless you move up to the higher tier."
+    no_extra = "Weekly Visibility and Ready to Scale include payroll with no extra-employee charge."
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    payroll = (ROOT / "hospitality-payroll" / "index.html").read_text(encoding="utf-8")
+    assert named in home
+    assert home.count(named) == 2
+    assert "We review that plan once you reach 10 to 15 staff." in home
+    assert no_extra in home
+    assert named in payroll and named_faq in payroll and no_extra in payroll
+    sources = list(ROOT.rglob("*.html")) + list(ROOT.rglob("*.txt")) + list((ROOT / "tools").glob("*.py"))
+    for path in sources:
+        text = path.read_text(encoding="utf-8")
+        assert "Payroll above five staff is $25" not in text, path
+        assert "Above that, there is a fee of $25" not in text, path
+        if fee not in text:
+            continue
+        for sentence in re.split(r"(?<=\.)\s+", text):
+            if fee not in sentence:
+                continue
+            assert "Hospitality Margin Protection" in sentence, (path, sentence)
+            for other in ("Weekly Visibility", "Ready to Scale", "Compliance Foundations", "Job Profit"):
+                assert other not in sentence, (path, sentence)
     liability = "Liability limited by a scheme approved under Professional Standards Legislation."
     invite = 'href="https://wa.me/61452522570"'
     for p in PAGES:
