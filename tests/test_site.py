@@ -671,8 +671,8 @@ def test_lead_capture_and_tracking():
         # The relay posts to a third party, so the page has to be allowed to
         # reach it. A form that silently fails CSP looks identical to a form
         # nobody used.
-        assert "https://formsubmit.co" in text, f"{rel} CSP would block the relay"
-        assert 'String(json.success) === "false"' in nav
+        assert "https://pinkhq.app.n8n.cloud" in text, f"{rel} CSP would block the relay"
+        assert 'if (!res.ok) throw new Error("send-failed")' in nav
 
 
 def test_forms_carry_ok_to_call_consent():
@@ -839,8 +839,8 @@ def test_ad_page_counts_a_lead_only_when_it_was_sent():
     # 24 Sep 2026: the /margin/ form had no endpoint, opened a mail app and
     # still told the visitor "your details are with us" and fired a Lead.
     m = (ROOT / "margin" / "index.html").read_text(encoding="utf-8")
-    assert "FORM_ENDPOINT: 'https://formsubmit.co/ajax/hello@pinktax.com.au'" in m
-    assert 'action="https://formsubmit.co/hello@pinktax.com.au"' in m
+    assert "FORM_ENDPOINT: 'https://pinkhq.app.n8n.cloud/webhook/pink-website-enquiry'" in m
+    assert 'action="https://pinkhq.app.n8n.cloud/webhook/pink-website-enquiry"' in m
     assert 'method="post"' in m
     assert 'name="_next" value="https://pinktax.com.au/margin/thanks/"' in m
     thanks = (ROOT / "margin" / "thanks" / "index.html").read_text(encoding="utf-8")
@@ -853,7 +853,7 @@ def test_ad_page_counts_a_lead_only_when_it_was_sent():
     assert "e.preventDefault()" in m
     assert "q.get('sent')==='1'" in m
     assert "setTimeout(done" not in m and "catch(function(){ done(); })" not in m
-    assert "String(j.success)==='false'" in m and 'id="sendFail"' in m
+    assert "if(!r.ok) throw new Error('send-failed')" in m and 'id="sendFail"' in m
     assert "offshore" not in m
 
 
@@ -988,7 +988,7 @@ def test_public_claims_match_the_fee_menu():
     assert "amelia@pinktax.com.au" not in feedback
     assert ">Email Pink</a>" in feedback
     nav = (ROOT / "nav.js").read_text(encoding="utf-8")
-    assert "https://formsubmit.co/ajax/hello@pinktax.com.au" in nav
+    assert "https://pinkhq.app.n8n.cloud/webhook/pink-website-enquiry" in nav
     assert "mailto:hello@pinktax.com.au" in nav
     assert "admin@pinktax.com.au" not in nav
 
