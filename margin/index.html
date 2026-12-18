@@ -82,6 +82,8 @@ header{border-bottom:1px solid var(--line);background:var(--paper);position:stic
 .btn:hover{background:var(--accent-deep)}
 .btn:active{transform:translateY(1px)}
 .btn--wide{width:100%}
+.btn--call{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:.4em;row-gap:2px;white-space:normal;line-height:1.25;padding:14px 18px}
+.btn--call .num{white-space:nowrap}
 .btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
 .btn--ghost:hover{background:var(--bone);border-color:var(--ink)}
@@ -132,8 +134,10 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .tier--pick{border-color:var(--accent);position:relative}
 .tier--pick::after{content:"Core plan";position:absolute;top:-11px;left:24px;background:var(--accent);color:#fff;
   font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:var(--pill)}
-.tier .amt{font-family:var(--display);font-weight:800;font-size:27px;margin:6px 0 2px}
-.tier .per{font-size:13px;color:var(--muted);margin-bottom:14px}
+.tier .amt{font-family:var(--display);font-weight:800;font-size:27px;letter-spacing:-.03em;margin:6px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:.12em .4em}
+.tier .amt span{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:0;color:var(--soft);white-space:nowrap}
+.tier .amt:has(+ .per){margin-bottom:2px}
+.tier .per{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:14px}
 .tier ul{list-style:none;padding:0;margin:0;font-size:15px;color:var(--soft)}
 .tier li{padding:6px 0 6px 20px;position:relative}
 .tier li::before{content:"·";position:absolute;left:6px;font-weight:800;color:var(--accent)}
@@ -216,7 +220,7 @@ footer a{color:var(--muted);text-decoration:underline}
       <div id="step1">
         <h2>Book your 15-minute call</h2>
         <p class="sub">We will tell you what we would look at first, and what it costs. No obligation.</p>
-        <form id="leadForm" method="post" novalidate>
+        <form id="leadForm" action="https://formsubmit.co/hello@pinktax.com.au" method="post" novalidate>
           <label for="name">Your name</label>
           <input id="name" name="name" autocomplete="name" required>
 
@@ -244,6 +248,9 @@ footer a{color:var(--muted);text-decoration:underline}
           <textarea id="pain" name="pain" rows="3" placeholder="Cash never matches the P&amp;L, wages feel high, BAS is late, thinking about changing accountants…"></textarea>
 
           <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="Website call request">
+          <input type="hidden" name="_next" value="https://pinktax.com.au/margin/?sent=1">
+          <input type="hidden" name="_captcha" value="false">
 
           <p class="err" id="err">Please complete the highlighted fields.</p>
           <p class="hint">We use your details to answer this enquiry. We use AI and automated tools in handling enquiries. See our <a href="/privacy/">Privacy page</a>.</p>
@@ -257,7 +264,7 @@ footer a{color:var(--muted);text-decoration:underline}
         <div class="ok">✓</div>
         <h2>Got it. Pink will be in touch to lock in a time.</h2>
         <p class="sub">Your details are with us, so there is nothing else to fill in. Within one business day you will get a call or an email with two times to choose from.</p>
-        <a class="btn btn--wide" href="tel:+61735446386" data-ev="call_click">Rather do it now? Call (07) 3544 6386</a>
+        <a class="btn btn--wide btn--call" href="tel:+61735446386" data-ev="call_click"><span>Rather do it now?</span><span class="num">Call (07) 3544 6386</span></a>
         <p class="hint">In the middle of service? Reply to our email with a time that suits and we will work around it.</p>
       </div>
     </div>
@@ -286,26 +293,25 @@ footer a{color:var(--muted);text-decoration:underline}
     <div class="tiers">
       <div class="tier">
         <h3>Compliance Foundations</h3>
-        <div class="amt">$550 <span style="font-size:15px;font-weight:600">plus GST</span></div>
-        <div class="per">a month</div>
+        <div class="amt">$550 <span>+ GST/mo</span></div>
         <ul><li>Financial statements, business tax return, BAS and IAS</li><li>ASIC annual review for one entity</li><li>Quarterly review, from a file already in order</li><li>Up to 150 transactions a month, up to 5 staff, one location</li><li>No bookkeeping, payroll or advisory call</li></ul>
       </div>
       <div class="tier tier--pick">
         <h3>Hospitality Margin Protection</h3>
-        <div class="amt">$990 <span style="font-size:15px;font-weight:600">plus GST</span></div>
-        <div class="per">a month, per venue</div>
+        <div class="amt">$990 <span>+ GST/mo</span></div>
+        <div class="per">per venue</div>
         <ul><li>Monthly bookkeeping and payroll for up to 5 staff</li><li>Monthly margin review, the four questions</li><li>BAS, IAS, FBT, statements and the business tax return</li><li>Up to two owners' individual tax returns</li><li>Up to 200 transactions a month, one venue</li></ul>
       </div>
       <div class="tier">
         <h3>Weekly Visibility</h3>
-        <div class="amt">$1,950 <span style="font-size:15px;font-weight:600">plus GST</span></div>
-        <div class="per">a month, per venue</div>
+        <div class="amt">$1,950 <span>+ GST/mo</span></div>
+        <div class="per">per venue</div>
         <ul><li>Everything in Margin Protection</li><li>Weekly financial snapshots and payroll tracking</li><li>A simple weekly dashboard</li><li>A monthly 30-minute management call</li></ul>
       </div>
       <div class="tier">
         <h3>Ready to Scale</h3>
-        <div class="amt">From $3,500 <span style="font-size:15px;font-weight:600">plus GST</span></div>
-        <div class="per">a month, per venue, application only</div>
+        <div class="amt">From $3,500 <span>+ GST/mo</span></div>
+        <div class="per">per venue, application only</div>
         <ul><li>Everything in Weekly Visibility</li><li>Rolling cashflow forecasting and scenarios</li><li>Quarterly strategy session</li><li>Quoted after an application and a scoping call</li></ul>
       </div>
     </div>
@@ -395,6 +401,10 @@ footer a{color:var(--muted);text-decoration:underline}
   };
   if(s&&V[s]){document.getElementById('eyebrow').innerHTML=V[s].e;
     document.getElementById('hl').textContent=V[s].h;document.getElementById('sub').textContent=V[s].s;}
+  if(q.get('sent')==='1'){
+    document.getElementById('step1').style.display='none';
+    document.getElementById('step2').style.display='block';
+  }
 
   function ev(name,params){
     try{ if(window.gtag){ gtag('event',name,params||{}); } }catch(e){}
@@ -441,6 +451,7 @@ footer a{color:var(--muted);text-decoration:underline}
       window.location.href='mailto:hello@pinktax.com.au?subject='+
         encodeURIComponent('Website call request - '+(d.venue||d.name))+'&body='+encodeURIComponent(body);
     }
+    delete d._next;
     d._template='table'; d._captcha='false'; d._subject='Website call request - '+(d.venue||d.name||'');
     var sb=document.getElementById('submitBtn'); if(sb){ sb.disabled=true; sb.textContent='Sending\u2026'; }
     fetch(CFG.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})

@@ -203,8 +203,8 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 }
 .feat .badge{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .feat h3{font-size:1.7rem;margin:10px 0 0}
-.feat .fprice{font-size:2.2rem;margin:8px 0 0;font-variant-numeric:tabular-nums}
-.feat .fprice small{font-size:.8rem;color:var(--muted);font-weight:400;font-family:var(--body)}
+.feat .fprice{font-family:var(--display);font-weight:800;font-size:2.35rem;line-height:1.05;letter-spacing:-.03em;margin:10px 0 0;font-variant-numeric:tabular-nums;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .4em}
+.feat .fprice small{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:0;color:var(--soft);white-space:nowrap}
 .fyear{font-size:.95rem;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
 .addon{margin-top:28px;background:#fff;border:1px dashed var(--line);padding:20px 24px;border-radius:var(--radius)}
 .addon h3{font-size:1.15rem}
@@ -233,8 +233,9 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 }
 .tier:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 16px 28px -18px rgba(14,14,18,.28)}
 .tier .tname{font-weight:600}
-.tier .tprice{font-size:1.5rem;margin:10px 0 2px;font-variant-numeric:tabular-nums}
-.tier .tprice small{font-size:.72rem;color:var(--muted)}
+.tier .tprice{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.1;letter-spacing:-.03em;margin:10px 0 2px;font-variant-numeric:tabular-nums;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:.12em .4em}
+.tier .tprice small{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:0;color:var(--soft);white-space:nowrap}
+.price-fig{font-family:var(--display);font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .tier p{font-size:.9rem;color:var(--soft);margin-top:8px}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
