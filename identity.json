@@ -45,8 +45,13 @@
   },
   "schema": {
     "organization_id": "https://pinktax.com.au/#organization",
-    "type": "AccountingService"
+    "type": "AccountingService",
+    "also_type": "LocalBusiness",
+    "area_served": ["Brisbane", "South East Queensland"]
   },
+  "same_as": [
+    "https://www.linkedin.com/company/pinkaccountingtax/"
+  ],
   "service_lines": {
     "hospitality": {
       "service_name": "Pink Accounting",
@@ -81,8 +86,8 @@
   },
   "cross_links": {
     "on_hospitality_site": {
-      "text": "Pink Accounting also looks after air con, electrical and construction businesses:",
-      "link_text": "Service Profit",
+      "text": "Run an air conditioning, electrical or construction service business? See",
+      "link_text": "serviceprofit.com.au.",
       "href": "https://www.serviceprofit.com.au/"
     },
     "on_trades_site": {

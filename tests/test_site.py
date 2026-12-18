@@ -98,7 +98,9 @@ def org_nodes(text):
     nodes = []
     for raw in re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', text, re.S):
         node = json.loads(raw)
-        if node.get("@type") == "AccountingService":
+        kind = node.get("@type")
+        kinds = kind if isinstance(kind, list) else [kind]
+        if "AccountingService" in kinds:
             nodes.append(node)
     return nodes
 
@@ -118,6 +120,12 @@ def test_schema_org_node_matches_identity():
         nodes = org_nodes((ROOT / rel).read_text(encoding="utf-8"))
         assert len(nodes) == 1, rel
         n = nodes[0]
+        assert n["@type"] == ["AccountingService", "LocalBusiness"], rel
+        assert n["areaServed"] == [
+            {"@type": "City", "name": "Brisbane"},
+            {"@type": "AdministrativeArea", "name": "South East Queensland"},
+        ], rel
+        assert "https://www.linkedin.com/company/pinkaccountingtax/" in n["sameAs"], rel
         assert n["name"] == IDENTITY["public_name"] == "Pink Accounting", rel
         assert n["@id"] == IDENTITY["schema"]["organization_id"], rel
         assert n["legalName"] == IDENTITY["legal"]["entity"], rel
@@ -267,10 +275,15 @@ def test_counter_fallback_matches_target():
 
 def test_stars_are_svg_not_glyphs():
     # Neither Montserrat nor Manrope contains U+2605, so the character would
-    # render in a system fallback face.
+    # render in a system fallback face. The three named reviews stay until
+    # Pink decides whether to remove them. The undated "5.0" rating does not.
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     assert "★" not in html
     assert html.count('<svg class="stars"') == 3
+    assert "Rated 5.0" not in html
+    assert "5.0" not in html
+    for name in ("Nam Tran", "Trieu Dinh", "Nhi Mortimore"):
+        assert name in html
 
 
 def test_no_synthesised_font_weights():
@@ -666,7 +679,7 @@ def test_paid_landing_page_feeds_both_platforms():
     # Venue takings are collected on this page. The mailto fallback keeps them
     # in the visitor's own mail client. If a FORM_ENDPOINT is ever wired, that
     # decision needs a human looking at where a venue's sales figure lands.
-    assert "mailto:admin@pinktax.com.au" in lp, "lead fallback relay changed"
+    assert "mailto:hello@pinktax.com.au" in lp, "lead fallback relay changed"
 
 
 def test_identity_first_on_every_first_screen():
@@ -677,8 +690,11 @@ def test_identity_first_on_every_first_screen():
         text = (ROOT / rel).read_text(encoding="utf-8")
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", text, re.S).group(1)
         assert h1 == "Accountants, bookkeepers and tax agents for hospitality", rel
-        # The H1 says who we are, so the line under the buttons carries the offer.
-        assert 'class="trust-line">Accountants, bookkeepers and tax agents for hospitality, plus tax returns' in text, rel
+        # The H1 says who we are. The line under the buttons names the firm
+        # and the firm tax agent number, and does not offer personal returns.
+        assert 'class="trust-line">Accountants, bookkeepers and tax agents for hospitality. Pink Accounting' in text, rel
+        assert "plus tax returns" not in text, rel
+        assert "sole trader" not in text, rel
     margin = (ROOT / "margin" / "index.html").read_text(encoding="utf-8")
     assert 'class="hook" id="hl"' in margin, "ad message match must target the hook, not the H1"
     for p in PAGES:
@@ -714,7 +730,7 @@ def test_ad_page_counts_a_lead_only_when_it_was_sent():
     # 24 Sep 2026: the /margin/ form had no endpoint, opened a mail app and
     # still told the visitor "your details are with us" and fired a Lead.
     m = (ROOT / "margin" / "index.html").read_text(encoding="utf-8")
-    assert "FORM_ENDPOINT: 'https://formsubmit.co/ajax/admin@pinktax.com.au'" in m
+    assert "FORM_ENDPOINT: 'https://formsubmit.co/ajax/hello@pinktax.com.au'" in m
     assert "setTimeout(done" not in m and "catch(function(){ done(); })" not in m
     assert "String(j.success)==='false'" in m and 'id="sendFail"' in m
     assert "offshore" not in m
@@ -726,6 +742,61 @@ def test_no_implied_contrast_lines():
         for phrase in ("ticket queue", "a queue", "easier than staying put", "not a service", "honest tiering"):
             assert phrase not in text, (rel, phrase)
 
+
+
+def test_public_claims_match_the_fee_menu():
+    # Website fix list, Dec 2026. Unverified savings, an undated Google
+    # rating, the personal tax-agent number and personal-return wording
+    # stay off every page. The $25 extra-employee sentence is still published
+    # until Pink decides whether it stays.
+    for p in PAGES:
+        text = p.read_text(encoding="utf-8")
+        assert "26258598" not in text, p
+        assert "$70,000" not in text and "70000" not in text, p
+        assert "plus tax returns for individuals and sole traders" not in text, p
+        assert "WhatsApp" not in text and "whatsapp" not in text, p
+        assert "5.0" not in text, p
+        assert "A principal who answers the phone" not in text, p
+    # The $25 payroll sentence stays until Pink decides. It is still the
+    # published wording on the home page and the payroll guide.
+    assert "$25 + GST per extra employee per month" in (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "$25 + GST per extra employee per month" in (ROOT / "hospitality-payroll" / "index.html").read_text(encoding="utf-8")
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    for snippet in (
+        "$550",
+        "$990",
+        "$1,950",
+        "$3,500",
+        "Compliance Foundations",
+        "Hospitality Margin Protection",
+        "Weekly Visibility",
+        "Ready to Scale",
+        "plus GST a month",
+        "Application only",
+        "Business clients only",
+        "Four questions answered every month",
+        "Where margin usually leaks.",
+        "A registered tax agent who prepares and lodges your returns",
+        "We use AI and automated tools in our work, always under human review.",
+        "Huong Bui, Founder.",
+        "Master of Professional Accounting (Griffith)",
+        "Nam Tran",
+    ):
+        assert snippet in home, snippet
+    book = (ROOT / "book" / "index.html").read_text(encoding="utf-8")
+    notice = "We use your details to answer this enquiry. We use AI and automated tools in handling enquiries."
+    assert notice in book
+    assert book.index(notice) < book.index('data-event="book-calendar"')
+    assert 'href="/privacy/"' in book[book.index(notice):book.index('data-event="book-calendar"')]
+    feedback = (ROOT / "feedback" / "index.html").read_text(encoding="utf-8")
+    assert "Happy with Pink" not in feedback
+    assert "Something we could do better" not in feedback
+    assert "Leave a Google review" in feedback
+    assert "mailto:amelia@pinktax.com.au" in feedback
+    nav = (ROOT / "nav.js").read_text(encoding="utf-8")
+    assert "https://formsubmit.co/ajax/hello@pinktax.com.au" in nav
+    assert "mailto:hello@pinktax.com.au" in nav
+    assert "admin@pinktax.com.au" not in nav
 
 
 def test_headings_do_not_skip_a_level():

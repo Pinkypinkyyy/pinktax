@@ -35,7 +35,12 @@ TRADES = ID["service_lines"]["trades"]
 XLINK = ID["cross_links"]["on_hospitality_site"]
 PROFILES = ID["service_lines"]["hospitality"]["profiles"]
 
-LD = re.compile(r'(<script type="application/ld\+json">\s*)(\{"@context":"https://schema\.org","@type":"AccountingService".*?\})(\s*</script>)', re.S)
+LD = re.compile(
+    r'(<script type="application/ld\+json">\s*)'
+    r'(\{"@context":"https://schema\.org","@type":(?:"AccountingService"|\[\"AccountingService\",\"LocalBusiness\"\]).*?\})'
+    r'(\s*</script>)',
+    re.S,
+)
 SISTER = re.compile(r'[ \t]*<p class="sister-line"[^>]*>.*?</p>\n')
 SOCIAL = re.compile(r'[ \t]*<p class="social-line"[^>]*>.*?</p>\n')
 ADDR = re.compile(r'(<p class="addr"[^>]*>).*?(</p>)', re.S)
@@ -46,9 +51,18 @@ def e(text):
 
 
 def org_node():
+    # AccountingService is the specific type. LocalBusiness is added beside it
+    # so the same node can be read as a local firm. areaServed is where the
+    # office operates (Brendale is in South East Queensland), not a claim that
+    # every client is local. sameAs only lists profiles this repo can point at.
+    same_as = [ID["google_profile"]["maps_url"]] + [p["url"] for p in PROFILES]
+    for url in ID.get("same_as", []):
+        if url not in same_as:
+            same_as.append(url)
+    areas = ID["schema"].get("area_served") or ["Brisbane", "South East Queensland"]
     return {
         "@context": "https://schema.org",
-        "@type": ID["schema"]["type"],
+        "@type": [ID["schema"]["type"], ID["schema"].get("also_type", "LocalBusiness")],
         "@id": ID["schema"]["organization_id"],
         "name": ID["public_name"],
         "legalName": LEGAL["entity"],
@@ -67,7 +81,10 @@ def org_node():
             "postalCode": OFFICE["postcode"],
             "addressCountry": OFFICE["country"],
         },
-        "areaServed": {"@type": "Country", "name": "Australia"},
+        "areaServed": [
+            {"@type": "City", "name": areas[0]},
+            {"@type": "AdministrativeArea", "name": areas[1]},
+        ],
         "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": HOURS["days"],
@@ -77,7 +94,7 @@ def org_node():
         "founder": {"@type": "Person", "name": "Huong Bui"},
         "taxID": LEGAL["abn"].replace(" ", ""),
         "identifier": LEGAL["tax_agent_number"],
-        "sameAs": [ID["google_profile"]["maps_url"]] + [p["url"] for p in PROFILES],
+        "sameAs": same_as,
         "department": [{"@type": "AccountingService", "name": TRADES["service_name"], "url": TRADES["site"]}],
     }
 

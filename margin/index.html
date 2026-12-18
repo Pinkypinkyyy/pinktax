@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hospitality Accountant | Pink Accounting</title>
-<meta name="description" content="Bookkeeping, payroll, BAS and tax for Australian hospitality venues, under one fixed monthly fee. Registered tax agent in Brendale, Brisbane. Book a 15-minute call.">
+<meta name="description" content="Bookkeeping, payroll, BAS and tax for hospitality venues. Plans from $550 plus GST a month. Registered tax agent in Brendale, Brisbane. Book a 15-minute call.">
 <meta name="robots" content="noindex,follow"><!-- paid landing page: keep out of the organic index so it cannot cannibalise /hospitality-accountant-brisbane/ -->
 <link rel="canonical" href="https://pinktax.com.au/margin/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -19,7 +19,7 @@ window.PINK_CFG = {
   ADS_ID:        'AW-XXXXXXXXXX',             // optional. Conversions already reach Ads via the GA4 import; this block no-ops while unset
   ADS_LABEL:     'XXXXXXXXXXXXXXXXXX',        // only needed if the AW- direct tag above is ever used instead of the GA4 import
   META_PIXEL_ID: '1237708438188688',          // "Pink Accounting's Pixel" - the dataset ad account 543906261707152 can actually use
-  FORM_ENDPOINT: 'https://formsubmit.co/ajax/admin@pinktax.com.au', // same tested relay as every other pinktax form
+  FORM_ENDPOINT: 'https://formsubmit.co/ajax/hello@pinktax.com.au', // same relay as nav.js. Do not merge until hello@ is activated on FormSubmit.
   BOOKING_URL:   'https://api.leadconnectorhq.com/widget/bookings/call-with-pinky'
 };
 </script>
@@ -129,7 +129,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .price .tiers{grid-template-columns:repeat(2,1fr)}
 .tier{border:1.5px solid var(--line);border-radius:var(--radius);padding:24px}
 .tier--pick{border-color:var(--accent);position:relative}
-.tier--pick::after{content:"Most chosen";position:absolute;top:-11px;left:24px;background:var(--accent);color:#fff;
+.tier--pick::after{content:"Core plan";position:absolute;top:-11px;left:24px;background:var(--accent);color:#fff;
   font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:var(--pill)}
 .tier .amt{font-family:var(--display);font-weight:800;font-size:27px;margin:6px 0 2px}
 .tier .per{font-size:13px;color:var(--muted);margin-bottom:14px}
@@ -166,6 +166,9 @@ footer a{color:var(--muted);text-decoration:underline}
   .lede{max-width:none}
 }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you only work with hospitality?","acceptedAnswer":{"@type":"Answer","text":"For the monthly margin work, yes. Cafés, restaurants, bars and multi-venue groups. An air conditioning, electrical or construction service business is looked after at serviceprofit.com.au."}},{"@type":"Question","name":"I am not in Brisbane. Does that matter?","acceptedAnswer":{"@type":"Answer","text":"No. The office is in Brendale and we work with venues Australia wide. Everything runs on Xero and video calls; site visits are for Brisbane and South East Queensland."}},{"@type":"Question","name":"Are you actually registered?","acceptedAnswer":{"@type":"Answer","text":"Yes. Registered Tax Agent 26284368. You can check the tax agent number yourself on the TPB public register."}},{"@type":"Question","name":"What if I already have an accountant?","acceptedAnswer":{"@type":"Answer","text":"Many venues that come to us do. Changing is a form and a phone call, and we handle the records request and the handover. You do not need to have the awkward conversation."}},{"@type":"Question","name":"What happens on the 15 minutes?","acceptedAnswer":{"@type":"Answer","text":"You tell us your revenue, staff numbers and what is bothering you. We tell you what we would look at first and what it would cost. If we are not the right fit we will say so on the call."}},{"@type":"Question","name":"Am I locked in?","acceptedAnswer":{"@type":"Answer","text":"Three months to start, because the first read needs clean data behind it. Month to month after that."}}]}
+</script>
 </head>
 <body>
 
@@ -183,8 +186,8 @@ footer a{color:var(--muted);text-decoration:underline}
       <span class="eyebrow" id="eyebrow">Hospitality only</span>
       <h1>Accountants, bookkeepers and tax agents for hospitality</h1>
       <p class="hook" id="hl">Your margins are leaking. We find where.</p>
-      <p class="lede" id="sub">Bookkeeping, payroll, BAS and tax for Australian venues, plus a monthly read on where your money is actually going. One fixed fee.</p>
-      <p class="trust-line">Accountants, bookkeepers and tax agents for hospitality, plus tax returns for individuals and sole traders. Pink Accounting &amp; Tax Solutions Pty Ltd, registered tax agent 26284368.</p>
+      <p class="lede" id="sub">Bookkeeping, payroll, BAS and tax for hospitality venues, plus a monthly read on where your money is actually going.</p>
+      <p class="trust-line">Accountants, bookkeepers and tax agents for hospitality. Pink Accounting &amp; Tax Solutions Pty Ltd, registered tax agent 26284368.</p>
       <p class="hero-actions"><a class="btn" href="#formCard" data-ev="cta_top">Book your 15&#8209;minute call</a> <a class="btn btn--ghost" href="tel:+61735446386" data-ev="call_top">Call (07) 3544 6386</a></p>
       <ul class="ticks">
         <li>Wage cost, food cost, prime cost and rent, checked every month, not once a year</li>
@@ -193,9 +196,7 @@ footer a{color:var(--muted);text-decoration:underline}
         <li>Fixed monthly fee, quoted before we start. No hourly billing</li>
       </ul>
       <div class="trust">
-        <span><span class="stars">★★★★★</span> 5.0 on Google</span>
         <span>Registered Tax Agent 26284368</span>
-        
         <span>Brendale, QLD</span>
       </div>
     </div>
@@ -203,7 +204,7 @@ footer a{color:var(--muted);text-decoration:underline}
     <div class="card" id="formCard">
       <div id="step1">
         <h2>Book your 15-minute call</h2>
-        <p class="sub">Direct with the principal. We will tell you what we would look at first, and what it costs. No obligation.</p>
+        <p class="sub">We will tell you what we would look at first, and what it costs. No obligation.</p>
         <form id="leadForm" novalidate>
           <label for="name">Your name</label>
           <input id="name" name="name" autocomplete="name" required>
@@ -234,6 +235,7 @@ footer a{color:var(--muted);text-decoration:underline}
           <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <p class="err" id="err">Please complete the highlighted fields.</p>
+          <p class="hint">We use your details to answer this enquiry. We use AI and automated tools in handling enquiries. See our <a href="/privacy/">Privacy page</a>.</p>
           <button class="btn btn--wide" type="submit" style="margin-top:22px" id="submitBtn">Request my 15 minutes</button>
           <p id="sendFail" hidden style="margin:12px 0 0;font-weight:600">That did not send. Call <a href="tel:+61735446386">(07) 3544 6386</a>, or send the email that just opened.</p>
           <p class="hint">We do not ask for a TFN, bank details or logins at this stage, and we never will by email. <a href="/privacy/">Privacy</a>.</p>
@@ -269,32 +271,42 @@ footer a{color:var(--muted);text-decoration:underline}
 <section class="price">
   <div class="wrap">
     <h2>What it costs</h2>
-    <p class="lede" style="max-width:56ch">We confirm your fee in writing before we start.</p>
+    <p class="lede" style="max-width:62ch">Four plans, each plus GST a month. We confirm the fee in the letter of engagement before we start. Fees are not contingent on any tax outcome.</p>
     <div class="tiers">
+      <div class="tier">
+        <h3>Compliance Foundations</h3>
+        <div class="amt">$550 <span style="font-size:15px;font-weight:600">plus GST</span></div>
+        <div class="per">a month</div>
+        <ul><li>Financial statements, business tax return, BAS and IAS</li><li>ASIC annual review for one entity</li><li>Quarterly review, from a file already in order</li><li>Up to 150 transactions a month, up to 5 staff, one location</li><li>No bookkeeping, payroll or advisory call</li></ul>
+      </div>
       <div class="tier tier--pick">
         <h3>Hospitality Margin Protection</h3>
-        <div class="amt">$990 <span style="font-size:15px;font-weight:600">+ GST</span></div>
-        <div class="per">per month</div>
-        <ul><li>We do the bookkeeping and payroll</li><li>Monthly margin read, all four questions</li><li>BAS, IAS, STP and year end</li><li>Tax planning through the year</li></ul>
+        <div class="amt">$990 <span style="font-size:15px;font-weight:600">plus GST</span></div>
+        <div class="per">a month, per venue</div>
+        <ul><li>Monthly bookkeeping and payroll for up to 5 staff</li><li>Monthly margin review, the four questions</li><li>BAS, IAS, FBT, statements and the business tax return</li><li>Up to two owners' individual tax returns</li><li>Up to 200 transactions a month, one venue</li></ul>
       </div>
       <div class="tier">
         <h3>Weekly Visibility</h3>
-        <div class="amt">$1,950 <span style="font-size:15px;font-weight:600">+ GST</span></div>
-        <div class="per">per month</div>
-        <ul><li>Weekly numbers, not monthly</li><li>Wage % tracked against roster</li><li>Everything in Margin Protection</li><li>For venues mid-change</li></ul>
+        <div class="amt">$1,950 <span style="font-size:15px;font-weight:600">plus GST</span></div>
+        <div class="per">a month, per venue</div>
+        <ul><li>Everything in Margin Protection</li><li>Weekly financial snapshots and payroll tracking</li><li>A simple weekly dashboard</li><li>A monthly 30-minute management call</li></ul>
+      </div>
+      <div class="tier">
+        <h3>Ready to Scale</h3>
+        <div class="amt">From $3,500 <span style="font-size:15px;font-weight:600">plus GST</span></div>
+        <div class="per">a month, per venue, application only</div>
+        <ul><li>Everything in Weekly Visibility</li><li>Rolling cashflow forecasting and scenarios</li><li>Quarterly strategy session</li><li>Quoted after an application and a scoping call</li></ul>
       </div>
     </div>
-    <p class="hint" style="margin-top:22px">Multi-venue groups from $3,500 + GST per month, by application. Fees are not contingent on any tax outcome.</p>
   </div>
 </section>
 
 <section class="wrap" style="padding:8px 20px 0">
-  <h2>What venues say</h2>
-  <blockquote class="quote">We found up to $70,000 a year leaving a single site through three ordinary things: shift design that put staff on before the trade arrived, food waste nobody was measuring, and trading hours that cost more to stay open than they brought in.
-    <cite>That is one venue and one engagement, not a promise. Your number will be different. The way we find it will not.</cite></blockquote>
+  <h2>Where margin usually leaks.</h2>
+  <p>Three ordinary causes show up again and again in hospitality: shift design that puts staff on before the trade arrives, food waste nobody measures, and trading hours that cost more to stay open than they bring in. We look for them in your own numbers every month. What we find in your venue will be different, and we do not promise a result.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">
     <div>
-      <details open><summary>Do you only work with hospitality?</summary><p>For the monthly margin work, yes. Cafés, restaurants, bars, takeaway and multi-site groups. The compliance side we do for other small businesses too.</p></details>
+      <details open><summary>Do you only work with hospitality?</summary><p>For the monthly margin work, yes. Caf&eacute;s, restaurants, bars and multi-venue groups. An air conditioning, electrical or construction service business is looked after at <a href="https://www.serviceprofit.com.au/">serviceprofit.com.au</a>.</p></details>
       <details><summary>I am not in Brisbane. Does that matter?</summary><p>No. The office is in Brendale and we work with venues Australia wide. Everything runs on Xero and video calls; site visits are for Brisbane and South East Queensland.</p></details>
       <details><summary>Are you actually registered?</summary><p>Yes. Registered Tax Agent 26284368. You can check the tax agent number yourself on the <a href="https://www.tpb.gov.au/public-register" rel="nofollow noopener" target="_blank">TPB public register</a>.</p></details>
     </div>
@@ -309,7 +321,7 @@ footer a{color:var(--muted);text-decoration:underline}
 <section class="final">
   <div class="wrap">
     <h2>Stop finding out in July.</h2>
-    <p>Fifteen minutes with the principal. You will leave the call knowing where we would look first, whether or not you go ahead.</p>
+    <p>Fifteen minutes. You will leave the call knowing where we would look first, whether or not you go ahead.</p>
     <a class="btn" href="#formCard" data-ev="cta_bottom">Book your 15-minute call</a>
   </div>
 </section>
@@ -321,7 +333,7 @@ footer a{color:var(--muted);text-decoration:underline}
     <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/working-with-us/">Your rights</a> · <a href="/">pinktax.com.au</a>
     <div class="legal">Registered Tax Agent 26284368. General information only. It does not take your circumstances into account and is not personal financial product advice. Pink Accounting &amp; Tax Solutions Pty Ltd does not hold an Australian Financial Services Licence. Fee examples are current at the date of publication and are quoted in writing before any engagement begins.</div>
     <p class="social-line" data-identity="social">Follow Pink Accounting on <a href="https://www.facebook.com/pinkaccountingtax/" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/pink_accounting/" rel="noopener">Instagram</a></p>
-    <p class="sister-line" data-identity="cross-link">Pink Accounting also looks after air con, electrical and construction businesses: <a href="https://www.serviceprofit.com.au/">Service Profit</a></p>
+    <p class="sister-line" data-identity="cross-link">Run an air conditioning, electrical or construction service business? See <a href="https://www.serviceprofit.com.au/">serviceprofit.com.au.</a></p>
   </div>
 </footer>
 
@@ -334,9 +346,9 @@ footer a{color:var(--muted);text-decoration:underline}
   var q=new URLSearchParams(location.search), s=q.get('s');
   var V={
     hosp:{e:'Hospitality only',h:'Your margins are leaking. We find where.',
-      s:'Bookkeeping, payroll, BAS and tax for Australian venues, plus a monthly read on where your money is actually going. One fixed fee.'},
+      s:'Bookkeeping, payroll, BAS and tax for hospitality venues, plus a monthly read on where your money is actually going.'},
     bris:{e:'Brendale, North Brisbane',h:'A Brisbane accountant who reads the month, not just the year.',
-      s:'Bookkeeping, payroll, BAS and tax under one fixed monthly fee, from a registered tax agent five minutes off the Bruce Highway.'},
+      s:'Bookkeeping, payroll, BAS and tax from a registered tax agent five minutes off the Bruce Highway. Plans from $550 plus GST a month.'},
     book:{e:'Registered tax agent',h:'Books you can actually make a decision from.',
       s:'Xero bookkeeping, payroll and STP coded from source documents, never guessed off the bank feed. BAS lodged on time.'},
     tax:{e:'Registered Tax Agent 26284368',h:'Tax handled through the year, not sprung on you in July.',
@@ -389,7 +401,7 @@ footer a{color:var(--muted);text-decoration:underline}
       var fail=document.getElementById('sendFail'); if(fail) fail.hidden=false;
       var btn=document.getElementById('submitBtn'); if(btn){ btn.disabled=false; btn.textContent='Request my 15 minutes'; }
       var body=Object.keys(d).filter(function(k){return k.charAt(0)!=='_'&&d[k];}).map(function(k){return k+': '+d[k];}).join('\n');
-      window.location.href='mailto:admin@pinktax.com.au?subject='+
+      window.location.href='mailto:hello@pinktax.com.au?subject='+
         encodeURIComponent('Website call request - '+(d.venue||d.name))+'&body='+encodeURIComponent(body);
     }
     d._template='table'; d._captcha='false'; d._subject='Website call request - '+(d.venue||d.name||'');

@@ -167,7 +167,7 @@ def page(slug, title, desc, h1, lead, sections, faqs, related):
           <a class="btn btn-primary" href="/book/" data-event="{slug}-book">Book a 15-minute call</a>
           <a class="btn btn-outline" href="/margin-check/">Check your margin in 60 seconds</a>
         </div>
-        <p class="trust-line">Accountants, bookkeepers and tax agents for hospitality, plus tax returns for individuals and sole traders. Pink Accounting &amp; Tax Solutions Pty Ltd, registered tax agent 26284368.</p>
+        <p class="trust-line">Accountants, bookkeepers and tax agents for hospitality. Pink Accounting &amp; Tax Solutions Pty Ltd, registered tax agent 26284368.</p>
       </div>
     </section>
     <section class="band band-bone">
@@ -209,8 +209,8 @@ def page(slug, title, desc, h1, lead, sections, faqs, related):
 
 
 CHECK = '<p><a href="/margin-check/">Run the 60-second Margin Check</a> on your own figures. It runs in your browser, and nothing is sent unless you choose to send it.</p>'
-PLAN = """<p><a href="/#pink-pricing">Hospitality Margin Protection</a> is our core monthly plan. It carries the bookkeeping, payroll for up to five staff, BAS and IAS, financial statements, the business tax return, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns underneath the monthly margin review. ASIC's own fees are paid by your company directly to ASIC. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start. Weekly Visibility and Ready to Scale include payroll with no extra-employee charge.</p>"""
-PLAN_LODGED = """<p><a href="/#pink-pricing">Hospitality Margin Protection</a> is our core monthly plan. Underneath the monthly margin review sit bookkeeping, payroll for up to five staff, BAS and IAS, financial statements, the business tax return, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, prepared and lodged by Pink as your registered tax agent. ASIC's own fees are paid by your company directly to ASIC. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start. Weekly Visibility and Ready to Scale include payroll with no extra-employee charge.</p>"""
+PLAN = """<p><a href="/#pink-pricing">Hospitality Margin Protection</a> is $990 plus GST a month, per venue. It includes monthly bookkeeping in a controlled scope, payroll for up to five staff including STP, BAS and IAS, financial statements, the business tax return, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, and the monthly margin review. Limits are up to 200 transactions a month, up to 5 staff, and a single venue. It does not include forecasting, weekly reporting, unlimited calls or a standing meeting. ASIC's own fees are paid by your company directly to ASIC. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start. Weekly Visibility and Ready to Scale include payroll with no extra-employee charge. The other plans are Compliance Foundations at $550, Weekly Visibility at $1,950 per venue, and Ready to Scale from $3,500 per venue, application only, each plus GST a month.</p>"""
+PLAN_LODGED = """<p><a href="/#pink-pricing">Hospitality Margin Protection</a> is $990 plus GST a month, per venue. Under the monthly margin review sit bookkeeping in a controlled scope, payroll for up to five staff including STP, BAS and IAS, financial statements, the business tax return, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, prepared and lodged by Pink as your registered tax agent. Limits are up to 200 transactions a month, up to 5 staff, and a single venue. It does not include forecasting, weekly reporting, unlimited calls or a standing meeting. ASIC's own fees are paid by your company directly to ASIC. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start. Weekly Visibility and Ready to Scale include payroll with no extra-employee charge. The other plans are Compliance Foundations at $550, Weekly Visibility at $1,950 per venue, and Ready to Scale from $3,500 per venue, application only, each plus GST a month.</p>"""
 
 R_ACCT = ("restaurant-accountant", "Restaurant accountant", "What a specialist actually does for a restaurant.")
 R_CAFE = ("cafe-accountant", "Cafe accountant", "Small tickets, high volume, thin margin.")
@@ -244,11 +244,11 @@ PAGES = [
             ]),
             ("Where restaurants actually lose money", [
                 "<p>In our experience it is rarely one dramatic thing. It is shift design that puts staff on before the trade arrives, a menu that has not been recosted since the last supplier rise, waste that nobody measures because nobody owns it, and trading hours that cost more to keep open than they return. Each one is small. Together they are the difference between a profitable year and a tight one.</p>",
-                "<p>In one $1M venue those three ordinary causes came to about $70,000 a year. That is one engagement, not a promise. Your number will be different.</p>",
+                "<p>What we find in your venue will be different, and we do not promise a result.</p>",
                 CHECK,
             ]),
             ("Working with Pink", [
-                f"<p>We are a small specialist firm. You deal with the person responsible for your numbers, and you get them on WhatsApp between meetings. Registered Tax Agent {AGENT}, ASIC Registered Agent {ASIC}, based in Brendale and working with venues across Australia.</p>",
+                f"<p>We are a small specialist firm. You deal with the person responsible for your numbers. We use AI and automated tools in our work, always under human review. See our <a href=\"/privacy/\">Privacy page</a>. Registered Tax Agent {AGENT}, ASIC Registered Agent {ASIC}, based in Brendale and working with venues across Australia.</p>",
             ]),
         ],
         faqs=[
